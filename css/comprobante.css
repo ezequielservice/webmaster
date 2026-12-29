@@ -1,0 +1,168 @@
+/* Official Receipt Styles - Ezequiel Service */
+
+body {
+  background-color: #525659;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem 0.5rem;
+  min-height: 100vh;
+}
+
+.top-actions {
+  width: 100%;
+  max-width: 750px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding: 0.6rem 1rem;
+  background: #323639;
+  border-radius: 8px;
+  color: white;
+}
+
+.btn-pdf {
+  background: #E86328;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.btn-pdf:hover {
+  background: #d0521b;
+}
+
+.remito-paper {
+  background: white;
+  width: 100%;
+  max-width: 750px;
+  padding: 2.2rem;
+  border-radius: 4px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  color: #1e293b;
+  position: relative;
+  text-transform: uppercase;
+  min-height: 980px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.watermark-img {
+  position: absolute;
+  top: 30%;
+  left: 20%;
+  width: 60%;
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.remito-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #0d0d0d;
+  padding-bottom: 0.8rem;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.remito-brand-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.remito-brand-box img {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+}
+
+.section-title {
+  background: #f1f5f9;
+  font-weight: 700;
+  padding: 0.3rem 0.6rem;
+  border-left: 4px solid #E86328;
+  margin: 0.9rem 0 0.4rem;
+  font-size: 0.82rem;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.legal-clause {
+  font-size: 0.68rem;
+  color: #334155;
+  border: 1.5px solid #f87171;
+  background: #fef2f2;
+  padding: 0.6rem;
+  border-radius: 6px;
+  margin-top: 0.8rem;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.legal-clause.garantia {
+  border-color: #22c55e;
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.legal-clause.sin-reparacion {
+  border-color: #f97316;
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.legal-clause.informe {
+  border-color: #2563eb;
+  background: #eff6ff;
+  color: #1e40af;
+}
+
+.signature-area {
+  margin-top: 0.8rem;
+  border-top: 1px dashed #cbd5e1;
+  padding-top: 0.6rem;
+  text-align: center;
+}
+
+.firma-box {
+  border: 1.5px dashed #94a3b8;
+  height: 95px;
+  width: 320px;
+  margin: 0.3rem auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fafafa;
+}
+
+.firma-box img {
+  max-height: 85px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+@media print {
+  body { background: white; padding: 0; }
+  .top-actions { display: none !important; }
+  .remito-paper { box-shadow: none; max-width: 100%; width: 100%; padding: 10mm; min-height: auto; }
+  .watermark-img { display: block !important; }
+}

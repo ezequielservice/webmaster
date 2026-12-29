@@ -1,0 +1,128 @@
+/* Password Reset Styles - Ezequiel Service */
+
+body {
+  background: radial-gradient(circle at center, #1e293b 0%, #0d0d0d 100%);
+  color: #1e293b;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.reset-card {
+  background: var(--card);
+  padding: 2.5rem 2rem;
+  border-radius: 16px;
+  width: 420px;
+  max-width: 100%;
+  box-shadow: 0 20px 45px rgba(0,0,0,0.6);
+  text-align: center;
+  border-top: 5px solid var(--primary);
+  animation: fadeIn 0.4s ease;
+}
+
+.reset-card img {
+  height: 48px;
+  margin-bottom: 0.8rem;
+  object-fit: contain;
+}
+
+.reset-card h2 {
+  color: var(--dark);
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin-bottom: 0.3rem;
+}
+
+.reset-card p.sub {
+  color: #64748b;
+  font-size: 0.88rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-group {
+  text-align: left;
+  margin-bottom: 1.2rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #475569;
+  margin-bottom: 0.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.form-group input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(232, 99, 40, 0.2);
+}
+
+.btn-submit {
+  width: 100%;
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 0.9rem;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-submit:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-submit:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+  transform: none;
+}
+
+#feedbackBox {
+  display: none;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.2rem;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.success-box {
+  background: #f0fdf4;
+  border: 1.5px solid #22c55e;
+  color: #15803d;
+  font-weight: 700;
+}
+
+.error-box {
+  background: #fef2f2;
+  border: 1.5px solid #ef4444;
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
