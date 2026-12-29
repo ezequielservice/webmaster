@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdnjs.cloudflare.com https://unpkg.com https://www.instagram.com https://platform.instagram.com https://maps.googleapis.com https://maps.gstatic.com https://static.cloudflareinsights.com; script-src-attr 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com https://maps.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https: https://maps.googleapis.com https://maps.gstatic.com https://*.googleapis.com https://*.gstatic.com; connect-src 'self' https://cdnjs.cloudflare.com https://*.firebaseio.com https://*.googleapis.com https://*.firebaseapp.com https://ipapi.co https://wa.me https://*.whatsapp.com https://*.workers.dev https://www.instagram.com https://platform.instagram.com https://maps.googleapis.com https://maps.gstatic.com https://routes.googleapis.com https://places.googleapis.com https://www.gstatic.com; frame-src 'self' https://wa.me https://*.whatsapp.com https://maps.google.com https://www.google.com https://www.instagram.com https://platform.instagram.com; child-src 'self' https://wa.me https://*.whatsapp.com https://www.instagram.com https://platform.instagram.com; form-action 'self' https://wa.me https://*.whatsapp.com;">
+  <title>Comprobante Oficial ARCA | Ezequiel Service</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="css/common.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #e2e8f0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #000000;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    .top-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 210mm;
+      margin: 1.2rem auto 0 auto;
+      padding: 0 0.5rem;
+    }
+    .btn-action {
+      background: #e8632b;
+      color: #ffffff;
+      border: none;
+      padding: 0.65rem 1.4rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 10px rgba(232, 99, 43, 0.25);
+      transition: all 0.2s ease;
+    }
+    .btn-action:hover {
+      background: #d0521b;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(232, 99, 43, 0.35);
+    }
+    .btn-secondary-action {
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      padding: 0.65rem 1.4rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .btn-secondary-action:hover {
+      background: #1e293b;
+      color: #ffffff;
+    }
+
+    /* Contenedores de Hojas A4 */
+    #facturaPagesContainer {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0;
+      margin: 0 auto;
+    }
+
+    .factura-paper-wrapper {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      margin-bottom: 1.5rem;
+    }
+
+    .factura-paper {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      padding: 10mm 12mm 12mm 12mm;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      border-radius: 2px;
+      position: relative;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+
+    /* Marca de agua tenue y centrada en el fondo (favicon.png) */
+    .watermark-container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0.05;
+      pointer-events: none;
+      z-index: 0;
+      width: 55%;
+      max-width: 420px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .watermark-img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .factura-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 270mm;
+    }
+
+    .border-box {
+      border: 1px solid #000000;
+      padding: 0.5rem 0.8rem;
+      margin-bottom: 0.6rem;
+      background: #ffffff;
+    }
+
+    /* Encabezado Factura Oficial ARCA */
+    .header-wrapper {
+      border: 1.5px solid #000000;
+      position: relative;
+      margin-bottom: 0.6rem;
+      background: #ffffff;
+    }
+
+    .header-orig-bar {
+      text-align: center;
+      font-weight: 900;
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      border-bottom: 1.5px solid #000000;
+      padding: 4px 0;
+      background: #0f172a;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    .header-grid {
+      display: grid;
+      grid-template-columns: 48% 9% 43%;
+      position: relative;
+      background: #ffffff;
+    }
+
+    /* Bloque Superior Izquierdo */
+    .header-col-left {
+      padding: 0.6rem 0.8rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .brand-header-flex {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 0.5rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .brand-logo-factura {
+      height: 42px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand-title-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-emisor-title {
+      font-size: 1rem;
+      font-weight: 900;
+      line-height: 1.15;
+      color: #000000;
+      text-transform: uppercase;
+    }
+
+    .brand-subtitle {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #e8632b;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-top: 1px;
+    }
+
+    .emisor-legal-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    /* Bloque Superior Central (C / COD. 011) */
+    .header-col-center {
+      border-left: 1.5px solid #000000;
+      border-right: 1.5px solid #000000;
+      text-align: center;
+      padding-top: 0.35rem;
+      background: #ffffff;
+      position: relative;
+    }
+
+    .letter-c-box {
+      border: 2px solid #000000;
+      width: 42px;
+      height: 42px;
+      margin: 0 auto;
+      font-size: 2rem;
+      font-weight: 900;
+      line-height: 38px;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #ffffff;
+      color: #000000;
+    }
+
+    .cod-cmp {
+      font-size: 0.65rem;
+      font-weight: 800;
+      margin-top: 4px;
+      letter-spacing: 0.5px;
+      color: #000000;
+    }
+
+    /* Bloque Superior Derecho */
+    .header-col-right {
+      padding: 0.6rem 0.8rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .factura-title {
+      font-size: 1.35rem;
+      font-weight: 900;
+      margin: 0 0 0.4rem 0;
+      letter-spacing: 1.5px;
+      color: #000000;
+      border-bottom: 2px solid #000000;
+      display: inline-block;
+      padding-bottom: 2px;
+    }
+
+    .info-line {
+      font-size: 0.78rem;
+      margin-bottom: 0.18rem;
+      line-height: 1.35;
+      color: #000000;
+    }
+    .info-line strong {
+      font-weight: 700;
+      color: #000000;
+    }
+
+    /* Franja Horizontal Dedicada de Período Facturado */
+    .periodo-strip-box {
+      border: 1px solid #000000;
+      padding: 0.35rem 0.8rem;
+      margin-bottom: 0.6rem;
+      background: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: #000000;
+    }
+    .periodo-strip-box strong {
+      font-weight: 700;
+    }
+
+    /* Sección Receptor */
+    .receptor-grid {
+      display: grid;
+      grid-template-columns: 52% 48%;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+    }
+
+    /* Tabla de detalle oficial */
+    .items-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+      margin-bottom: 0.5rem;
+      table-layout: fixed;
+    }
+    .items-table th, .items-table td {
+      border: 1px solid #000000;
+      padding: 0.35rem 0.2rem;
+      word-wrap: break-word;
+      box-sizing: border-box;
+    }
+    .items-table th {
+      background: #f1f5f9;
+      color: #000000;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 0.62rem;
+      letter-spacing: 0;
+      border: 1px solid #000000;
+      padding: 0.35rem 0.15rem;
+      text-align: center;
+      white-space: nowrap !important;
+    }
+    .items-table td {
+      font-size: 0.76rem;
+      color: #000000;
+    }
+
+    /* Recuadro Oficial de Totales de ARCA */
+    .arca-totals-wrapper {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 0.6rem;
+    }
+
+    .arca-totals-box {
+      border: 1.5px solid #000000;
+      padding: 0.45rem 0.8rem;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      min-width: 270px;
+      box-sizing: border-box;
+    }
+
+    .arca-totals-box .total-line {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      gap: 12px;
+    }
+
+    .arca-totals-box .total-line strong {
+      font-weight: 700;
+      color: #000000;
+    }
+
+    .arca-totals-box .total-line span {
+      font-weight: 700;
+      text-align: right;
+      color: #000000;
+      min-width: 90px;
+    }
+
+    .arca-totals-box .total-line-final {
+      font-size: 0.88rem;
+      font-weight: 900;
+      border-top: 1px solid #000000;
+      padding-top: 3px;
+      margin-top: 3px;
+    }
+
+    /* Recuadro horizontal centrado Ezequiel Service */
+    .brand-footer-box {
+      border: 1px solid #000000;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 5px 10px;
+      margin-top: auto;
+      margin-bottom: 0.6rem;
+      background: #ffffff;
+      letter-spacing: 1px;
+      color: #000000;
+    }
+
+    /* Pie Legal Oficial ARCA */
+    .arca-footer {
+      border-top: 1.5px solid #000000;
+      padding-top: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .arca-footer-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1.1;
+    }
+    
+    .qrcode-box {
+      width: 110px;
+      height: 110px;
+      border: 1px solid #000000;
+      padding: 3px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      flex-shrink: 0;
+    }
+
+    .qrcode-box canvas, .qrcode-box img {
+      width: 102px !important;
+      height: 102px !important;
+      display: block;
+      image-rendering: pixelated;
+    }
+
+    .arca-badge-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .arca-badge-sub {
+      font-size: 0.75rem;
+      color: #000000;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .arca-footer-center {
+      text-align: center;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 0 5px;
+    }
+
+    .arca-pag-num {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #000000;
+    }
+
+    .arca-disclaimer {
+      font-size: 0.65rem;
+      color: #111111;
+      font-style: italic;
+      line-height: 1.25;
+      text-align: center;
+    }
+
+    .arca-footer-right {
+      text-align: right;
+      flex: 1;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: #000000;
+    }
+
+    .cae-line {
+      margin-bottom: 2px;
+    }
+
+    .cae-val {
+      font-family: monospace;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .cae-vto-val {
+      font-weight: 700;
+    }
+
+    /* Mobile Screen Responsive Proportional Scaling (< 820px) */
+    @media screen and (max-width: 820px) {
+      body {
+        background: #0f172a;
+        overflow-x: hidden;
+      }
+      .top-actions {
+        width: 100%;
+        max-width: 100%;
+        padding: 0.6rem 0.8rem;
+        box-sizing: border-box;
+      }
+      .top-actions .btn-action, .top-actions .btn-secondary-action {
+        font-size: 0.8rem;
+        padding: 0.55rem 0.8rem;
+      }
+      .factura-paper-wrapper {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        overflow: hidden;
+      }
+      .factura-paper {
+        margin: 0 auto !important;
+        transform-origin: top center;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+      }
+    }
+
+    /* Print styles: Exactly 3 A4 Pages (ORIGINAL, DUPLICADO, TRIPLICADO) */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        user-select: text !important;
+      }
+      body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .top-actions { display: none !important; }
+      .factura-paper-wrapper {
+        display: block !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+      .factura-paper-wrapper:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+      .factura-paper {
+        transform: none !important;
+        margin: 0 !important;
+        padding: 8mm 10mm !important;
+        box-shadow: none !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        max-width: none !important;
+        min-height: 297mm !important;
+        border: none !important;
+        box-sizing: border-box !important;
+        background: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-actions">
+    <a href="panel.html" class="btn-secondary-action">← Volver al Panel</a>
+    <button class="btn-action" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+  </div>
+
+  <div id="loadingBox" style="text-align: center; padding: 4rem; font-size: 1.1rem; color: #64748b;">
+    📄 Cargando comprobante oficial ARCA...
+  </div>
+
+  <!-- Contenedor dinámico de 3 páginas A4 (ORIGINAL, DUPLICADO, TRIPLICADO) -->
+  <div id="facturaPagesContainer" style="display: none;"></div>
+
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="js/security-utils.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script>
+    // Inicialización de Firebase Auth y Firestore
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    function formatMoney(num) {
+      const n = parseFloat(num) || 0;
+      return '$ ' + n.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function formatNumber(num, decimals = 2) {
+      const n = parseFloat(num) || 0;
+      return n.toLocaleString('es-AR', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    }
+
+    function formatArcaAmount(num) {
+      const n = parseFloat(num) || 0;
+      return n.toFixed(2).replace('.', ',');
+    }
+
+    function formatCuit(cuitStr) {
+      if (!cuitStr) return "23-40665410-9";
+      const clean = String(cuitStr).replace(/\D/g, "");
+      if (clean.length === 11) {
+        return `${clean.substring(0, 2)}-${clean.substring(2, 10)}-${clean.substring(10)}`;
+      }
+      return cuitStr;
+    }
+
+    function formatCuitDni(docStr, tipoDoc) {
+      if (!docStr) return "--";
+      const clean = String(docStr).replace(/\D/g, "");
+      if (!clean) return "--";
+      if (Number(tipoDoc) === 80 || clean.length === 11) {
+        return formatCuit(clean);
+      }
+      return clean;
+    }
+
+    function formatFecha(fechaVal) {
+      if (!fechaVal) return "--/--/----";
+      try {
+        let val = fechaVal;
+        if (typeof val === 'object' && typeof val.toDate === 'function') {
+          val = val.toDate();
+        }
+        if (val instanceof Date) {
+          if (isNaN(val.getTime())) return "--/--/----";
+          const day = String(val.getDate()).padStart(2, '0');
+          const month = String(val.getMonth() + 1).padStart(2, '0');
+          const year = val.getFullYear();
+          return `${day}/${month}/${year}`;
+        }
+        const str = String(val).trim();
+        if (!str) return "--/--/----";
+        if (str.includes('T')) {
+          const onlyDate = str.split('T')[0];
+          if (onlyDate.includes('-')) return onlyDate.split('-').reverse().join('/');
+        }
+        if (str.includes('/')) return str;
+        if (str.includes('-')) return str.split('-').reverse().join('/');
+        return str;
+      } catch (e) {
+        return "--/--/----";
+      }
+    }
+
+    function obtenerFechaHoyLocal(fecha = new Date()) {
+      try {
+        const d = (fecha instanceof Date && !isNaN(fecha.getTime())) ? fecha : new Date(fecha);
+        const parts = new Intl.DateTimeFormat('es-AR', {
+          timeZone: 'America/Argentina/Buenos_Aires',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit'
+        }).formatToParts(d);
+        let year = '', month = '', day = '';
+        for (const p of parts) {
+          if (p.type === 'year') year = p.value;
+          if (p.type === 'month') month = p.value;
+          if (p.type === 'day') day = p.value;
+        }
+        if (year && month && day) return `${year}-${month}-${day}`;
+      } catch (e) {}
+      const d = (fecha instanceof Date && !isNaN(fecha.getTime())) ? fecha : new Date();
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
+
+    function generarHtmlHoja(d) {
+      return `
+        <!-- Marca de agua sutil y centrada -->
+        <div class="watermark-container">
+          <img src="favicon.png" alt="Ezequiel Service" class="watermark-img">
+        </div>
+
+        <div class="factura-content">
+          <!-- ENCABEZADO OFICIAL ARCA -->
+          <div class="header-wrapper">
+            <div class="header-orig-bar">${d.nombreCopia}</div>
+            <div class="header-grid">
+              <div class="header-col-left">
+                <div class="brand-header-flex">
+                  <img src="favicon.png" alt="Ezequiel Service" class="brand-logo-factura">
+                  <div class="brand-title-group">
+                    <div class="brand-emisor-title">${d.razonSocialEmisor}</div>
+                    <div class="brand-subtitle">Ezequiel Service</div>
+                  </div>
+                </div>
+                <div class="emisor-legal-info">
+                  <div class="info-line"><strong>Razón Social:</strong> <span>${d.razonSocialEmisor}</span></div>
+                  <div class="info-line"><strong>Domicilio Comercial:</strong> <span>${d.domicilioEmisor}</span></div>
+                  <div class="info-line"><strong>Condición frente al IVA:</strong> <span>${d.condIvaEmisor}</span></div>
+                </div>
+              </div>
+
+              <div class="header-col-center">
+                <div class="letter-c-box">${d.metaCmp.letra}</div>
+                <div class="cod-cmp">${d.metaCmp.codigo}</div>
+              </div>
+
+              <div class="header-col-right">
+                <div class="factura-title">${d.metaCmp.titulo}</div>
+                <div class="info-line"><strong>Punto de Venta:</strong> ${d.ptoVtaStr} &nbsp;&nbsp;&nbsp; <strong>Comp. Nro:</strong> ${d.nroCmpStr}</div>
+                <div class="info-line"><strong>Fecha de Emisión:</strong> ${d.fechaE}</div>
+                <div class="info-line"><strong>CUIT:</strong> ${d.cuitEmisorFormateado}</div>
+                <div class="info-line"><strong>Ingresos Brutos:</strong> ${d.iibbEmisorFormateado}</div>
+                <div class="info-line"><strong>Fecha de Inicio de Actividades:</strong> ${d.fechaIni}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FRANJA HORIZONTAL DEDICADA PERÍODO FACTURADO -->
+          <div class="periodo-strip-box">
+            <div><strong>Período Facturado Desde:</strong> <span>${d.fechaDesdeStr}</span></div>
+            <div><strong>Hasta:</strong> <span>${d.fechaHastaStr}</span></div>
+            <div><strong>Fecha de Vto. para el pago:</strong> <span>${d.fechaVtoPagoStr}</span></div>
+          </div>
+
+          <!-- DATOS DEL RECEPTOR -->
+          <div class="border-box">
+            <div class="receptor-grid">
+              <div>
+                <div class="info-line"><strong>CUIT / DNI:</strong> <span>${d.docValStr}</span></div>
+                <div class="info-line"><strong>Apellido y Nombre / Razón Social:</strong> <span style="font-weight: 700;">${d.razonSocialRec}</span></div>
+                <div class="info-line"><strong>Condición frente al IVA:</strong> <span>${d.condIvaRec}</span></div>
+              </div>
+              <div>
+                <div class="info-line"><strong>Domicilio:</strong> <span>${d.domRecVal}</span></div>
+                <div class="info-line"><strong>Condición de venta:</strong> <span>${d.condVenta}</span></div>
+              </div>
+            </div>
+            ${d.rowCbteAsocHtml}
+          </div>
+
+          <!-- TABLA DE DETALLE DE ÍTEMS -->
+          <table class="items-table">
+            <thead>
+              <tr>
+                <th style="width: 8%;">CÓDIGO</th>
+                <th style="width: 28%; text-align: left; padding-left: 0.4rem;">PRODUCTO / SERVICIO</th>
+                <th style="width: 10%; text-align: center;">CANTIDAD</th>
+                <th style="width: 8%; text-align: center;">U. MEDIDA</th>
+                <th style="width: 12%; text-align: right; padding-right: 0.3rem;">PRECIO UNIT.</th>
+                <th style="width: 8%; text-align: right; padding-right: 0.3rem;">% BONIF</th>
+                <th style="width: 12%; text-align: right; padding-right: 0.3rem;">IMP. BONIF.</th>
+                <th style="width: 14%; text-align: right; padding-right: 0.4rem;">SUBTOTAL</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${d.itemsRowsHtml}
+            </tbody>
+          </table>
+
+          ${d.breakdownHtml}
+
+          <!-- RECUADRO OFICIAL DE TOTALES DE ARCA -->
+          <div class="arca-totals-wrapper">
+            <div class="arca-totals-box">
+              <div class="total-line"><strong>Subtotal:</strong> <span>$ ${d.subtotalStr}</span></div>
+              <div class="total-line"><strong>Importe Otros Tributos:</strong> <span>$ ${d.otrosTributosStr}</span></div>
+              <div class="total-line total-line-final"><strong>Importe Total:</strong> <span>$ ${d.totalStr}</span></div>
+            </div>
+          </div>
+
+          <!-- RECUADRO HORIZONTAL CENTRADO EZEQUIEL SERVICE -->
+          <div class="brand-footer-box">
+            ${d.leyendaFactura}
+          </div>
+
+          <!-- PIE LEGAL ARCA -->
+          <div class="arca-footer">
+            <div class="arca-footer-left">
+              <div class="qrcode-box" id="qrcode-${d.idx}"></div>
+              <div class="arca-badge-group">
+                <svg class="arca-logo-svg" width="180" height="38" viewBox="0 0 240 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 38 L26 10 L40 38 L32 38 L26 24 L20 38 Z" fill="#003366"/>
+                  <path d="M21 28 L31 28 L29 24 L23 24 Z" fill="#00a8e8"/>
+                  <circle cx="26" cy="18" r="3" fill="#00a8e8"/>
+                  <text x="46" y="28" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="24" fill="#003366" letter-spacing="1">ARCA</text>
+                  <text x="46" y="41" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="7.2" fill="#222222" letter-spacing="0.1">AGENCIA DE RECAUDACIÓN Y CONTROL ADUANERO</text>
+                </svg>
+                <div class="arca-badge-sub">Comprobante Autorizado</div>
+              </div>
+            </div>
+
+            <div class="arca-footer-center">
+              <div class="arca-pag-num">Pág. 1/1</div>
+              <div class="arca-disclaimer"><em>Esta Agencia no se responsabiliza por los datos ingresados en el detalle de la operación</em></div>
+            </div>
+
+            <div class="arca-footer-right">
+              <div class="cae-line"><strong>CAE N°:</strong> <span class="cae-val">${d.caeStr}</span></div>
+              <div class="cae-line"><strong>Fecha de Vto. de CAE:</strong> <span class="cae-vto-val">${d.caeVtoStr}</span></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function cargarFactura() {
+      const loading = document.getElementById("loadingBox");
+      const pagesContainer = document.getElementById("facturaPagesContainer");
+
+      try {
+        if (!loading || !pagesContainer) return;
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const docId = urlParams.get('id');
+
+        if (!docId) {
+          loading.style.display = "block";
+          loading.innerHTML = "⚠️ No se especificó el ID del comprobante en la URL.";
+          return;
+        }
+
+        let snap;
+        try {
+          snap = await db.collection("facturas_arca").doc(docId).get();
+        } catch (dbErr) {
+          console.error("Error al consultar Firestore:", dbErr);
+          loading.style.display = "block";
+          loading.innerHTML = `❌ Error al consultar la base de datos: ${escapeHTML(dbErr.message || dbErr)}`;
+          return;
+        }
+
+        if (!snap || !snap.exists) {
+          loading.style.display = "block";
+          loading.innerHTML = "⚠️ Comprobante no encontrado en Firestore.";
+          return;
+        }
+
+        const f = snap.data() || {};
+
+        // Mapa de Tipos de Comprobante ARCA / AFIP
+        const TIPOS_COMPROBANTE = {
+          1: { nombre: "Factura A", letra: "A", codigo: "COD. 001", esNC: false, titulo: "FACTURA" },
+          3: { nombre: "Nota de Crédito A", letra: "A", codigo: "COD. 003", esNC: true, titulo: "NOTA DE CRÉDITO" },
+          6: { nombre: "Factura B", letra: "B", codigo: "COD. 006", esNC: false, titulo: "FACTURA" },
+          8: { nombre: "Nota de Crédito B", letra: "B", codigo: "COD. 008", esNC: true, titulo: "NOTA DE CRÉDITO" },
+          11: { nombre: "Factura C", letra: "C", codigo: "COD. 011", esNC: false, titulo: "FACTURA" },
+          13: { nombre: "Nota de Crédito C", letra: "C", codigo: "COD. 013", esNC: true, titulo: "NOTA DE CRÉDITO" }
+        };
+
+        const tipoCmpNum = parseInt(f.tipoCmp || 11, 10) || 11;
+        const metaCmp = TIPOS_COMPROBANTE[tipoCmpNum] || {
+          nombre: escapeHTML(f.tipoCmpNombre || "Factura C"),
+          letra: escapeHTML(f.letraCmp || "C"),
+          codigo: escapeHTML(f.codCmp || "COD. 011"),
+          esNC: false,
+          titulo: "FACTURA"
+        };
+
+        const cuitLimpioNum = Number(String(f.cuitEmisor || "23406654109").replace(/\D/g, "")) || 23406654109;
+        const cbteNroNum = Number(f.nroCmp || f.cbteNro || f.numero || 1) || 1;
+        const ptoVtaNum = Number(f.ptoVta || f.puntoVenta || 2) || 2;
+
+        // Nombre oficial exigido por aseguradoras para el Guardar PDF / Imprimir
+        const officialFileName = `${cuitLimpioNum}_${String(tipoCmpNum).padStart(3, '0')}_${String(ptoVtaNum).padStart(5, '0')}_${String(cbteNroNum).padStart(8, '0')}`;
+        document.title = officialFileName;
+
+        let leyendaFacturaEmisor = "EZEQUIEL SERVICE | www.ezequielservice.com";
+        try {
+          const configSnap = await db.collection("configuracion").doc("arca_fiscal").get();
+          if (configSnap.exists && configSnap.data()) {
+            const configData = configSnap.data();
+            if (configData.leyendaFactura && String(configData.leyendaFactura).trim()) {
+              leyendaFacturaEmisor = String(configData.leyendaFactura).trim();
+            }
+          }
+        } catch (cfgErr) {
+          console.warn("Aviso al consultar la configuración del emisor en Firestore:", cfgErr);
+        }
+
+        const leyendaFacturaVal = escapeHTML(f.leyendaFactura || leyendaFacturaEmisor || "EZEQUIEL SERVICE | www.ezequielservice.com");
+
+        const razonSocialEmisor = escapeHTML(f.razonSocialEmisor || "GONZALEZ GERARDO EZEQUIEL");
+        const domicilioEmisor = escapeHTML(f.domicilioEmisor || "64 3395 - Los Hornos (Las Calles Con Altura Mayores A 900), Buenos Aires");
+        const condIvaEmisor = escapeHTML(f.condIvaEmisor || f.condicionIvaEmisor || "Responsable Monotributo");
+
+        const ptoVtaStr = String(ptoVtaNum).padStart(5, '0');
+        const nroCmpStr = String(cbteNroNum).padStart(8, '0');
+        const fechaE = formatFecha(f.fechaEmision || f.fecha);
+        const cuitEmisorFormateado = formatCuit(f.cuitEmisor || "23406654109");
+        const iibbEmisorFormateado = formatCuit(f.iibbEmisor || f.cuitEmisor || "23406654109");
+        const fechaIni = formatFecha(f.inicioActividadesEmisor || '01/01/2020');
+
+        // Fechas de Período Facturado y Vto Pago
+        const fechaDesdeStr = formatFecha(f.fechaServDesde || f.fechaDesde || f.fechaEmision || f.fecha);
+        const fechaHastaStr = formatFecha(f.fechaServHasta || f.fechaHasta || f.fechaEmision || f.fecha);
+        const fechaVtoPagoStr = formatFecha(f.fechaVtoPago || f.fchVtoPago || f.fechaVto || f.fechaEmision || f.fecha);
+
+        // Datos Receptor
+        let docValStr = "-";
+        const docRaw = f.nroDocRec || f.docRec || f.dni || f.cuitRec;
+        if (docRaw && docRaw !== 0 && String(docRaw).trim() !== "" && String(docRaw).trim() !== "0") {
+          docValStr = formatCuitDni(docRaw, f.tipoDocRec);
+        }
+        
+        let domRecVal = (f.domicilioRec || f.domicilioReceptor || f.domicilio || f.direccion || "").trim();
+        if (!domRecVal) domRecVal = "-";
+        domRecVal = escapeHTML(domRecVal);
+
+        const razonSocialRecUpper = escapeHTML(f.razonSocialRec ? String(f.razonSocialRec).trim().toUpperCase() : 'CONSUMIDOR FINAL');
+        const condIvaRec = escapeHTML(f.condicionIvaRec || f.condIvaRec || 'Consumidor Final');
+        const condVenta = escapeHTML(f.condicionVenta || f.condVenta || 'Contado');
+
+        let rowCbteAsocHtml = '';
+        if (metaCmp.esNC || f.cbteAsocTexto || (f.cbtesAsoc && Array.isArray(f.cbtesAsoc) && f.cbtesAsoc.length > 0)) {
+          let textAsoc = f.cbteAsocTexto || '';
+          if (!textAsoc && f.cbtesAsoc && Array.isArray(f.cbtesAsoc) && f.cbtesAsoc.length > 0) {
+            const primerAsoc = f.cbtesAsoc[0] || {};
+            const tipoAsocNum = parseInt(primerAsoc.Tipo || primerAsoc.tipo || 11, 10);
+            const metaAsoc = TIPOS_COMPROBANTE[tipoAsocNum] || {};
+            const ptoAsoc = String(primerAsoc.PtoVta || primerAsoc.ptoVta || 2).padStart(5, '0');
+            const nroAsoc = String(primerAsoc.Nro || primerAsoc.nro || 1).padStart(8, '0');
+            textAsoc = `${metaAsoc.nombre || 'Factura'} N° ${ptoAsoc}-${nroAsoc}`;
+          }
+          rowCbteAsocHtml = `
+            <div class="info-line" style="background: #fef3c7; padding: 4px 8px; border: 1px solid #fde68a; border-radius: 3px; margin-top: 6px;">
+              <strong>Comprobante Original Asociado:</strong> <span style="font-weight: 800;">${escapeHTML(textAsoc || 'Factura Original Vinc.')}</span>
+            </div>
+          `;
+        }
+
+        const importeNum = parseFloat(f.importe || f.total || 0) || 0;
+        const otrosTributosNum = parseFloat(f.otrosTributos || 0) || 0;
+        const subtotalNum = Math.max(0, importeNum - otrosTributosNum);
+
+        const subtotalStr = formatArcaAmount(subtotalNum);
+        const otrosTributosStr = formatArcaAmount(otrosTributosNum);
+        const totalStr = formatArcaAmount(importeNum);
+
+        // Renderizado de tabla de ítems
+        let itemsRowsHtml = '';
+        if (f.items && Array.isArray(f.items) && f.items.length > 0) {
+          f.items.forEach((item, index) => {
+            if (!item) return;
+            const codigo = (item.codigo !== undefined && item.codigo !== null) ? escapeHTML(item.codigo) : '';
+            const desc = escapeHTML(item.descripcion || item.detalle || 'Servicio técnico y mantenimiento especializado');
+            const cant = parseFloat(item.cantidad) || 1;
+            const um = escapeHTML(item.unidadMedida || item.um || 'unidades');
+            const prec = parseFloat(item.precioUnit || item.precio) || (cant > 0 ? (importeNum / cant) : importeNum);
+            const bonifP = parseFloat(item.bonifPorc) || 0;
+            const bonifI = parseFloat(item.bonifImp) || 0;
+            const subt = parseFloat(item.subtotal) || (cant * prec - bonifI);
+
+            itemsRowsHtml += `
+              <tr>
+                <td style="font-family: monospace; text-align: center;">${codigo}</td>
+                <td>${desc}</td>
+                <td style="text-align: center;">${formatNumber(cant, 2)}</td>
+                <td style="text-align: center;">${um}</td>
+                <td style="text-align: right;">${formatMoney(prec)}</td>
+                <td style="text-align: right;">${formatNumber(bonifP, 2)}</td>
+                <td style="text-align: right;">${formatMoney(bonifI)}</td>
+                <td style="text-align: right; font-weight: 700;">${formatMoney(subt)}</td>
+              </tr>
+            `;
+          });
+        }
+        
+        if (!itemsRowsHtml) {
+          const descDefault = escapeHTML(f.descripcion || f.concepto || 'Servicio técnico y reparación de equipo electrónico');
+          itemsRowsHtml = `
+            <tr>
+              <td style="font-family: monospace; text-align: center;">001</td>
+              <td>${descDefault}</td>
+              <td style="text-align: center;">1,00</td>
+              <td style="text-align: center;">unidades</td>
+              <td style="text-align: right;">${formatMoney(importeNum)}</td>
+              <td style="text-align: right;">0,00</td>
+              <td style="text-align: right;">$ 0,00</td>
+              <td style="text-align: right; font-weight: 700;">${formatMoney(importeNum)}</td>
+            </tr>
+          `;
+        }
+
+        // Desglose Neto + IVA (si aplica Factura A)
+        const esFacturaA = tipoCmpNum === 1 || tipoCmpNum === 3;
+        const netoNum = parseFloat(f.neto);
+        const ivaNum = parseFloat(f.iva);
+        const tieneBreakdownIva = !isNaN(netoNum) && !isNaN(ivaNum) && ivaNum > 0;
+
+        let breakdownHtml = '';
+        if (esFacturaA || tieneBreakdownIva) {
+          const netoVal = !isNaN(netoNum) ? netoNum : (importeNum / 1.21);
+          const ivaVal = !isNaN(ivaNum) ? ivaNum : (importeNum - netoVal);
+          const alicVal = f.alicuotaIva || 21;
+
+          breakdownHtml = `
+            <div style="margin-bottom: 0.6rem; text-align: right; font-size: 0.82rem; line-height: 1.5; padding-right: 0.2rem;">
+              <div><strong>Subtotal Neto Gravado:</strong> <span>${formatMoney(netoVal)}</span></div>
+              <div><strong>IVA (${formatNumber(alicVal, 0)}%):</strong> <span>${formatMoney(ivaVal)}</span></div>
+            </div>
+          `;
+        }
+
+        const caeStr = escapeHTML(f.cae || '--------------');
+        const caeVtoStr = formatFecha(f.caeVto);
+
+        // Construcción de Código QR Oficial de ARCA (RG 4892)
+        let fechaIso = obtenerFechaHoyLocal();
+        const rawEmision = f.fechaEmision || f.fecha;
+        if (rawEmision) {
+          try {
+            if (typeof rawEmision === 'string') {
+              if (rawEmision.includes('-')) {
+                fechaIso = rawEmision.split('T')[0];
+              } else if (rawEmision.includes('/')) {
+                const parts = rawEmision.split('/');
+                if (parts.length === 3) {
+                  fechaIso = `${parts[2]}-${parts[1].padStart(2, '0')}-${parts[0].padStart(2, '0')}`;
+                }
+              }
+            } else if (rawEmision.toDate && typeof rawEmision.toDate === 'function') {
+              fechaIso = obtenerFechaHoyLocal(rawEmision.toDate());
+            } else if (rawEmision instanceof Date) {
+              fechaIso = obtenerFechaHoyLocal(rawEmision);
+            }
+          } catch (e) {
+            console.warn("Error formateando fechaIso para QR:", e);
+          }
+        }
+
+        const tipoDocRec = Number(f.tipoDocRec || 99) || 99;
+        const nroDocRec = Number(String(f.nroDocRec || f.docRec || f.dni || f.cuitRec || 0).replace(/\D/g, "")) || 0;
+        const caeNum = Number(String(f.cae || 0).replace(/\D/g, "")) || 0;
+
+        const qrObj = {
+          ver: 1,
+          fecha: fechaIso,
+          cuit: cuitLimpioNum,
+          ptoVta: ptoVtaNum,
+          tipoCmp: tipoCmpNum,
+          nroCmp: cbteNroNum,
+          importe: Number(importeNum),
+          moneda: "PES",
+          ctz: 1,
+          tipoDocRec: tipoDocRec,
+          nroDocRec: nroDocRec,
+          tipoCodAut: "E",
+          codAut: caeNum
+        };
+
+        const jsonStr = JSON.stringify(qrObj);
+        const base64Qr = btoa(jsonStr);
+        const fullQrUrl = "https://www.afip.gob.ar/fe/qr/?p=" + base64Qr;
+
+        // Generar 3 Páginas completas (ORIGINAL, DUPLICADO, TRIPLICADO)
+        const COPIAS = ["ORIGINAL", "DUPLICADO", "TRIPLICADO"];
+        pagesContainer.innerHTML = "";
+
+        COPIAS.forEach((nombreCopia, idx) => {
+          const wrapperEl = document.createElement("div");
+          wrapperEl.className = "factura-paper-wrapper";
+
+          const pageEl = document.createElement("div");
+          pageEl.className = "factura-paper";
+          pageEl.innerHTML = generarHtmlHoja({
+            nombreCopia,
+            idx,
+            razonSocialEmisor,
+            domicilioEmisor,
+            condIvaEmisor,
+            leyendaFactura: leyendaFacturaVal,
+            metaCmp,
+            ptoVtaStr,
+            nroCmpStr,
+            fechaE,
+            cuitEmisorFormateado,
+            iibbEmisorFormateado,
+            fechaIni,
+            fechaDesdeStr,
+            fechaHastaStr,
+            fechaVtoPagoStr,
+            docValStr,
+            razonSocialRec: razonSocialRecUpper,
+            condIvaRec,
+            domRecVal,
+            condVenta,
+            rowCbteAsocHtml,
+            itemsRowsHtml,
+            breakdownHtml,
+            subtotalStr,
+            otrosTributosStr,
+            totalStr,
+            caeStr,
+            caeVtoStr
+          });
+
+          wrapperEl.appendChild(pageEl);
+          pagesContainer.appendChild(wrapperEl);
+        });
+
+        // Generar QR Nítido en las 3 páginas
+        COPIAS.forEach((_, idx) => {
+          const qrBox = document.getElementById(`qrcode-${idx}`);
+          if (qrBox) {
+            qrBox.innerHTML = "";
+            if (typeof QRCode !== 'undefined') {
+              try {
+                new QRCode(qrBox, {
+                  text: fullQrUrl,
+                  width: 102,
+                  height: 102,
+                  colorDark: "#000000",
+                  colorLight: "#ffffff",
+                  correctLevel: QRCode.CorrectLevel.M
+                });
+              } catch (qrErr) {
+                console.warn("Error al generar código QR:", qrErr);
+              }
+            }
+          }
+        });
+
+        loading.style.display = "none";
+        pagesContainer.style.display = "flex";
+        pagesContainer.style.flexDirection = "column";
+
+        // Escalado proporcional automático para pantallas móviles
+        escalarFacturasParaMovil();
+      } catch (err) {
+        console.error("Error al cargar la factura:", err);
+        loading.style.display = "block";
+        loading.innerHTML = "❌ Error al renderizar comprobante: " + escapeHTML(err.message || err);
+      }
+    }
+
+    function escalarFacturasParaMovil() {
+      const wrappers = document.querySelectorAll('.factura-paper-wrapper');
+      if (!wrappers || wrappers.length === 0) return;
+
+      if (window.innerWidth > 820) {
+        wrappers.forEach(wrapper => {
+          wrapper.style.height = 'auto';
+          const paper = wrapper.querySelector('.factura-paper');
+          if (paper) {
+            paper.style.transform = 'none';
+          }
+        });
+        return;
+      }
+
+      const container = document.getElementById('facturaPagesContainer');
+      const containerWidth = container ? container.clientWidth : window.innerWidth;
+      const availableWidth = Math.max(containerWidth - 16, 260);
+      const targetWidth = 794; // 210mm en px
+      const scale = Math.min(availableWidth / targetWidth, 1);
+
+      wrappers.forEach(wrapper => {
+        const paper = wrapper.querySelector('.factura-paper');
+        if (paper) {
+          paper.style.transform = `scale(${scale})`;
+          paper.style.transformOrigin = 'top center';
+          const paperHeight = paper.offsetHeight || 1122; // 297mm
+          wrapper.style.height = `${paperHeight * scale + 15}px`;
+        }
+      });
+    }
+
+    window.addEventListener('resize', escalarFacturasParaMovil);
+
+    let facturaCargada = false;
+
+    function iniciarCargaSegura() {
+      if (facturaCargada) return;
+      facturaCargada = true;
+      cargarFactura();
+    }
+
+    // Listener de autenticación e inicialización segura
+    if (document.readyState === 'loading') {
+      window.addEventListener("DOMContentLoaded", iniciarCargaSegura);
+    } else {
+      iniciarCargaSegura();
+    }
+
+    try {
+      auth.onAuthStateChanged(() => {
+        iniciarCargaSegura();
+      });
+    } catch (e) {
+      console.warn("Auth state error handler:", e);
+      iniciarCargaSegura();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Comprobante Oficial - Ezequiel Service</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/comprobante.css">
+</head>
+<body>
+
+  <div class="top-actions">
+    <span id="labelDocTipo" style="font-size:0.9rem; font-weight:700;">DOCUMENTO OFICIAL DIGITAL</span>
+    <button class="btn-pdf" onclick="window.print()">📥 Guardar / Imprimir PDF</button>
+  </div>
+
+  <div class="remito-paper" id="paper">
+    <img src="favicon.png" alt="Marca de agua" class="watermark-img">
+
+    <div>
+      <div class="remito-header">
+        <div class="remito-brand-box">
+          <img src="favicon.png" alt="Logo">
+          <div>
+            <h2 style="color:#0d0d0d; font-size:1.2rem; font-weight:800; margin:0;" id="lblTallerNombre">EZEQUIEL SERVICE</h2>
+            <p style="font-size:0.75rem; color:#475569; margin:0;" id="txtHeaderSub">COMPROBANTE TÉCNICO OFICIAL</p>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div style="text-align:right;">
+            <h3 style="color:#E86328; font-size:1rem; margin:0;" id="txtRepNum">REPARACIÓN Nº: -</h3>
+            <p style="font-size:0.78rem; margin:0;"><strong>FECHA:</strong> <span id="txtFecha">-</span></p>
+          </div>
+          <div class="qr-validation-block" style="display:flex; flex-direction:column; align-items:center; text-align:center; gap:2px;">
+            <div id="qrCodeContainer" style="width:75px; height:75px; display:flex; align-items:center; justify-content:center;"></div>
+            <span style="font-size:0.52rem; font-weight:700; color:#475569; text-transform:uppercase; max-width:80px; line-height:1.1;">Escanear para validar comprobante</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="boxSeccionAseguradora" style="display:none;">
+        <div class="section-title">COMPAÑÍA DE SEGUROS / SINIESTRO</div>
+        <div class="info-grid">
+          <p><strong>COMPAÑÍA DE SEGUROS:</strong> <span id="txtInformeAseguradora">-</span></p>
+          <p><strong>PÓLIZA / SINIESTRO:</strong> <span id="txtInformePolizaSiniestro">-</span></p>
+        </div>
+      </div>
+
+      <div class="section-title">DATOS DEL TITULAR</div>
+      <div class="info-grid">
+        <p><strong>TITULAR:</strong> <span id="txtCliente">-</span></p>
+        <p><strong>DNI / CUIT:</strong> <span id="txtDni">-</span></p>
+        <p><strong>DOMICILIO:</strong> <span id="txtDom">-</span></p>
+        <p><strong>TELÉFONO:</strong> <span id="txtTel">-</span></p>
+        <p><strong>EMAIL:</strong> <span id="txtEmail">-</span></p>
+      </div>
+
+      <div class="section-title">DATOS DEL EQUIPO Y COBERTURA</div>
+      <div class="info-grid">
+        <p><strong>EQUIPO:</strong> <span id="txtEquipo">-</span></p>
+        <p><strong>MARCA / MODELO:</strong> <span id="txtMarcaModelo">-</span></p>
+        <p><strong>N° SERIE:</strong> <span id="txtSerie">-</span></p>
+        <p><strong>ACCESORIOS:</strong> <span id="txtAccesorios">-</span></p>
+      </div>
+      <p style="font-size:0.80rem; margin-top:0.4rem;" id="boxSiniestroInfo"><strong>SINIESTRO ASOCIADO:</strong> <span id="txtSiniestro">-</span></p>
+
+      <div id="boxSeccionCausa" style="display:none;">
+        <div class="section-title">CAUSA CONSTATADA DEL DAÑO</div>
+        <p style="font-size:0.82rem; margin-top:0.3rem;" id="txtInformeCausa">-</p>
+      </div>
+
+      <div id="boxSeccionDictamen" style="display:none;">
+        <div class="section-title">DICTAMEN TÉCNICO DE REPARABILIDAD</div>
+        <p style="font-size:0.85rem; font-weight:800; color:#E86328; margin-top:0.3rem;" id="txtInformeDictamen">-</p>
+      </div>
+
+      <div id="boxSeccionDetalle" style="display:none;">
+        <div class="section-title">DETALLE TÉCNICO Y DIAGNÓSTICO PERICIAL</div>
+        <p style="font-size:0.82rem; margin-top:0.3rem; white-space:pre-wrap;" id="txtInformeDetalle">-</p>
+      </div>
+
+      <div id="boxDetallePresupuesto" style="display:none; margin-top:0.8rem; background:#f8fafc; padding:0.6rem; border-radius:6px; font-size:0.82rem;">
+        <p id="boxDiagContenedor"><strong id="lblDiagTitulo">INFORME DE REPARACIÓN REALIZADA:</strong> <span id="txtDiagDetalle">-</span></p>
+        <p style="font-size:1rem; font-weight:800; color:#E86328; margin-top:0.3rem;" id="lblTotalPresupuestoCont"><span id="lblTotalPresupuestoTitulo">TOTAL COBRADO / PRESUPUESTO: </span><span id="txtTotalPresupuesto">$ 0</span></p>
+        <div id="boxSeguroCoberturaDetalle" style="display:none; font-size:0.82rem; color:#1e3a8a; background:#eff6ff; border:1px solid #bfdbfe; padding:0.75rem; border-radius:6px; margin-top:0.3rem; line-height:1.5;">
+          <div style="font-weight:800; font-size:0.88rem; text-align:center; margin-bottom:0.4rem; border-bottom:1px solid #bfdbfe; padding-bottom:0.3rem; color:#1e40af;">
+            📋 ACTA DE ENTREGA Y COBERTURA (COMPAÑÍA DE SEGUROS)
+          </div>
+          <div id="txtSeguroDetalleHomologado"></div>
+        </div>
+        <div id="boxValidezPresupuesto" style="display:none; margin-top:0.4rem; padding-top:0.4rem; border-top:1px dashed #cbd5e1; font-size:0.78rem; color:#b45309; line-height:1.4;">
+          ⏳ <strong>VALIDEZ DE LA COTIZACIÓN:</strong> 15 días corridos a partir de la fecha de emisión (Válido hasta el <span id="txtFechaVencimientoPresupuesto">-</span>). Pasado dicho plazo, los valores quedan sujetos a reajuste según lista vigente de repuestos.
+        </div>
+      </div>
+
+      <div class="legal-clause" id="boxLegalClausula"></div>
+    </div>
+
+    <div class="signature-area">
+      <p style="font-weight:700; font-size:0.75rem;" id="txtTituloFirma">FIRMA DE CONFORMIDAD:</p>
+      <div class="firma-box">
+        <img id="imgFirmaRender" alt="Firma digital">
+      </div>
+      <p style="font-size:0.70rem; color:#64748b; margin-top:0.2rem;" id="txtAclaracionFirma"></p>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="js/security-utils.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/comprobante.js"></script>
+
+
+</body>
+</html>

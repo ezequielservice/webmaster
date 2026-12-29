@@ -1,0 +1,91 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isNotSuspended() {
+      return isSignedIn() && (
+        !exists(/databases/$(database)/documents/usuarios/$(request.auth.uid)) ||
+        get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.activo != false
+      );
+    }
+
+    function isAdmin() {
+      return isNotSuspended() && (
+        request.auth.token.email == "info@ezequielservice.com" ||
+        (
+          exists(/databases/$(database)/documents/usuarios/$(request.auth.uid)) &&
+          (
+            get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.rol in ["admin", "Administrador", "Administrador Total", "ADMIN"] ||
+            get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.permisos.admin_gestion_usuarios == true
+          )
+        )
+      );
+    }
+
+    // 1. COLECCIONES PRIVADAS DEL TALLER
+    match /ordenes/{orderId} { allow read, write: if isAdmin(); }
+    match /clientes/{clienteId} { allow read, write: if isAdmin(); }
+    match /facturas_arca/{facturaId} { allow read, write: if isAdmin(); }
+    match /configuracion/{configId} { allow read, write: if isAdmin(); }
+    match /caja/{cajaId} { allow read, write: if isAdmin(); }
+    match /movimientos/{movimientoId} { allow read, write: if isAdmin(); }
+    match /aseguradoras/{aseguradoraId} { allow read, write: if isAdmin(); }
+    match /stock/{stockId} { allow read, write: if isAdmin(); }
+    match /logs/{logId} { allow read, write: if isAdmin(); }
+
+    // 2. SEGUIMIENTO PÚBLICO (Solo lectura individual por ID exacto)
+    match /seguimiento/{id} {
+      allow get: if true;
+      allow list: if false;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // 3. MÉTRICAS Y CONSULTAS PÚBLICAS DESDE LA WEB
+    match /metricas_web/{metricId} {
+      allow create: if request.resource.data.keys().size() <= 10;
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /consultas_web/{consultaId} {
+      allow create: if
+        request.resource.data.keys().hasOnly([
+          'nombre', 'telefono', 'email', 'localidad',
+          'tipoConsulta', 'equipo', 'mensaje', 'fecha',
+          'notificadoMail', 'estado'
+        ]) &&
+        request.resource.data.nombre is string &&
+        request.resource.data.nombre.size() >= 3 &&
+        request.resource.data.nombre.size() <= 80 &&
+        request.resource.data.telefono is string &&
+        request.resource.data.telefono.size() >= 7 &&
+        request.resource.data.telefono.size() <= 25 &&
+        request.resource.data.mensaje is string &&
+        request.resource.data.mensaje.size() >= 5 &&
+        request.resource.data.mensaje.size() <= 1000 &&
+        request.resource.data.notificadoMail == false &&
+        request.resource.data.estado == 'PENDIENTE';
+
+      allow read, update, delete: if isAdmin();
+    }
+
+    // 4. USUARIOS Y AUDITORÍA
+    match /usuarios/{userId} {
+      allow get: if isSignedIn() && request.auth.uid == userId;
+      allow read, write: if isAdmin();
+    }
+
+    match /auditoria/{docId} {
+      allow read, create: if isAdmin();
+      allow update, delete: if false;
+    }
+
+    // Bloqueo por defecto
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,2958 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdnjs.cloudflare.com https://unpkg.com https://www.instagram.com https://platform.instagram.com https://maps.googleapis.com https://maps.gstatic.com https://static.cloudflareinsights.com; script-src-attr 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com https://maps.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https: https://maps.googleapis.com https://maps.gstatic.com https://*.googleapis.com https://*.gstatic.com; connect-src 'self' https://cdnjs.cloudflare.com https://*.firebaseio.com https://*.googleapis.com https://*.firebaseapp.com https://ipapi.co https://wa.me https://*.whatsapp.com https://*.workers.dev https://www.instagram.com https://platform.instagram.com https://maps.googleapis.com https://maps.gstatic.com https://routes.googleapis.com https://places.googleapis.com https://www.gstatic.com; frame-src 'self' https://wa.me https://*.whatsapp.com https://maps.google.com https://www.google.com https://www.instagram.com https://platform.instagram.com; child-src 'self' https://wa.me https://*.whatsapp.com https://www.instagram.com https://platform.instagram.com; form-action 'self' https://wa.me https://*.whatsapp.com;">
+  <title>Panel de Control - Ezequiel Service</title>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#f97316">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="EzequielService">
+  <link rel="apple-touch-icon" href="/favicon.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/panel.css">
+  <script>
+    (function() {
+      var savedTheme = localStorage.getItem('ezequiel_panel_theme');
+      if (!savedTheme) {
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          savedTheme = 'dark';
+        } else {
+          savedTheme = 'light';
+        }
+      }
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div id="loginScreen">
+    <div class="login-card">
+      <button type="button" id="btnLoginThemeToggle" onclick="toggleTheme()" class="btn-login-theme-toggle" title="Cambiar tema Modo Día / Modo Oscuro">
+        <span id="loginThemeToggleIcon">🌙</span>
+      </button>
+      <img id="loginLogo" class="dynamic-logo-login" alt="Logo Ezequiel Service">
+      <h2><span class="brand-ezequiel">EZEQUIEL</span> <span class="brand-service">SERVICE</span></h2>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">Panel de Gestión Técnica</p>
+
+      <form onsubmit="iniciarSesion(event)">
+        <div class="form-group">
+          <label>Correo Electrónico</label>
+          <input type="email" id="loginEmail" autocomplete="username" required>
+        </div>
+        <div class="form-group">
+          <label>Contraseña</label>
+          <div class="password-input-wrapper">
+            <input type="password" id="loginPassword" autocomplete="current-password" required>
+            <button type="button" class="btn-toggle-password" onclick="toggleLoginPasswordVisibility()" title="Mostrar / Ocultar contraseña">
+              <span id="eyeIcon">👁️</span>
+            </button>
+          </div>
+        </div>
+        <button type="submit" id="btnLogin" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 1rem;">
+          🔐 Iniciar Sesión
+        </button>
+      </form>
+
+      <div style="margin-top: 1.2rem; border-top: 1px solid var(--border); padding-top: 1rem;">
+        <button type="button" onclick="recuperarClave()" style="background: none; border: none; color: var(--primary); font-size: 0.82rem; font-weight: 700; cursor: pointer;">
+          ¿Olvidaste tu contraseña? Recuperar clave
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="panelContainer">
+    <sidebar>
+      <div class="sidebar-top-bar">
+        <div class="sidebar-brand">
+          <img id="sidebarLogo" src="logo.png" alt="Logo">
+          <span><span class="brand-ezequiel">EZEQUIEL</span> <span class="brand-service">SERVICE</span></span>
+        </div>
+        <button class="hamburger-btn" id="btnMobileMenu" onclick="toggleMenuMobile()" aria-label="Abrir menú">☰</button>
+      </div>
+      <div class="menu" id="mobileMenu">
+        <div class="menu-item active" id="menuItemIngresos" onclick="cambiarTab('tabIngresos', this)">
+          <span class="menu-item-icon">📋</span><span class="menu-item-text">Recepción</span>
+        </div>
+        <div class="menu-item" id="menuItemDiagnostico" onclick="cambiarTab('tabDiagnostico', this)">
+          <span class="menu-item-icon">🛠️</span><span class="menu-item-text">Diagnóstico</span>
+        </div>
+        <div class="menu-item" id="menuItemAseguradoras" onclick="cambiarTab('tabAseguradoras', this)">
+          <span class="menu-item-icon">📄</span><span class="menu-item-text">Aseguradoras</span>
+        </div>
+        <div class="menu-item" id="menuItemEstadisticas" onclick="cambiarTab('tabEstadisticas', this)">
+          <span class="menu-item-icon">💰</span><span class="menu-item-text">Control de Caja</span>
+        </div>
+        <div class="menu-item" id="menuItemMetricasWeb" onclick="cambiarTab('tabMetricasWeb', this); inicializarMapaMetricas();">
+          <span class="menu-item-icon">📍</span><span class="menu-item-text">Métricas & Mapa</span>
+        </div>
+        <div class="menu-item" id="menuItemStock" onclick="cambiarTab('tabStock', this)">
+          <span class="menu-item-icon">📦</span><span class="menu-item-text">Inventario</span>
+        </div>
+        <div class="menu-item" id="menuItemFacturacionArca" onclick="cambiarTab('tabFacturacionArca', this)">
+          <span class="menu-item-icon">🧾</span><span class="menu-item-text">Facturación ARCA</span>
+        </div>
+        <div class="menu-item" id="menuItemConfiguracion" onclick="cambiarTab('tabConfiguracion', this)">
+          <span class="menu-item-icon">⚙️</span><span class="menu-item-text">Configuración</span>
+        </div>
+        <div class="menu-item" id="menuItemUsuarios" onclick="cambiarTab('tabUsuarios', this)">
+          <span class="menu-item-icon">👥</span><span class="menu-item-text">Usuarios & Logs</span>
+        </div>
+      </div>
+      <div class="sidebar-profile-footer">
+        <div class="user-profile-card" onclick="abrirModalEditarPerfil()" title="Haz clic para editar tu perfil o cambiar foto">
+          <div class="user-avatar-circle" id="sidebarAvatar">U</div>
+          <div class="user-profile-info">
+            <strong id="sidebarUserName">Usuario</strong>
+            <span id="sidebarUserRole">Rol</span>
+          </div>
+        </div>
+        <div class="sidebar-footer-actions">
+          <button type="button" id="btnThemeToggle" onclick="toggleTheme()" class="btn-theme-toggle" title="Cambiar tema Modo Día / Modo Oscuro">
+            <span id="themeToggleIcon">🌙</span>
+          </button>
+          <button onclick="cerrarSesion()" class="btn-logout-compact" title="Cerrar Sesión">
+            🚪
+          </button>
+        </div>
+      </div>
+    </sidebar>
+
+    <main>
+      <!-- RECEPCIÓN -->
+      <div id="tabIngresos" class="tab-content active">
+        <div class="header-bar">
+          <h1>Recepción e Ingresos de Taller</h1>
+          <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+            <button class="btn-secondary" id="btnVistaCalleRuta" style="background: #0284c7; color: #fff; padding: 0.6rem 1rem; font-size: 0.85rem;" onclick="filtrarVistaCalleRuta()">📍 Vista Calle / Ruta</button>
+            <button class="btn-secondary" id="btnAuditoriaIA" style="background: linear-gradient(135deg, #7c3aed, #4f46e5); color: #fff; padding: 0.6rem 1rem; font-size: 0.85rem; font-weight: 700; border-radius: 8px; border: none; cursor: pointer; box-shadow: 0 2px 6px rgba(124, 58, 237, 0.3); display: inline-flex; align-items: center; gap: 6px;" onclick="ejecutarAuditoriaIA()">🧠 Auditoría IA</button>
+            <button class="btn-primary" onclick="abrirModalFormulario()">➕ Nueva Orden de Ingreso</button>
+          </div>
+        </div>
+
+        <div class="claims-dashboard">
+          <div class="claims-card" data-estado="Pend. Contacto (48hs)" onclick="filtrarPorEstadoDashboard('Pend. Contacto (48hs)')">
+            <div class="title">PEND. CONTACTO (48HS)</div>
+            <div class="count" id="countPendContacto">0</div>
+          </div>
+          <div class="claims-card" data-estado="Pend. Cotización" onclick="filtrarPorEstadoDashboard('Pend. Cotización')">
+            <div class="title">PEND. COTIZACIÓN</div>
+            <div class="count" id="countRevision">0</div>
+          </div>
+          <div class="claims-card" data-estado="Cotización Demorada" onclick="filtrarPorEstadoDashboard('Cotización Demorada')">
+            <div class="title">COT. DEMORADA (>7d)</div>
+            <div class="count" id="countDemorada">0</div>
+          </div>
+          <div class="claims-card" data-estado="Pend. Aprobación" onclick="filtrarPorEstadoDashboard('Pend. Aprobación')">
+            <div class="title">PEND. APROBACIÓN</div>
+            <div class="count" id="countPendAprob">0</div>
+          </div>
+          <div class="claims-card" data-estado="Aprobada" onclick="filtrarPorEstadoDashboard('Aprobada')">
+            <div class="title">APROBADAS</div>
+            <div class="count" id="countAprobadas">0</div>
+          </div>
+          <div class="claims-card" data-estado="Reparación en Curso" onclick="filtrarPorEstadoDashboard('Reparación en Curso')">
+            <div class="title">EN REPARACIÓN</div>
+            <div class="count" id="countReparacion">0</div>
+          </div>
+          <div class="claims-card" data-estado="Pend. Entrega" onclick="filtrarPorEstadoDashboard('Pend. Entrega')">
+            <div class="title">PEND. ENTREGA</div>
+            <div class="count" id="countListos">0</div>
+          </div>
+          <div class="claims-card" data-estado="Entregado" onclick="filtrarPorEstadoDashboard('Entregado')">
+            <div class="title">ENTREGADOS</div>
+            <div class="count" id="countEntregados">0</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>📑 Registro y Gestión de Órdenes</h2>
+          
+          <div class="search-filter-box">
+            <input type="text" id="searchInput" oninput="cambiarFiltroBusqueda()" onkeyup="cambiarFiltroBusqueda()" placeholder="🔍 BUSCAR POR NOMBRE, DNI, N° ORDEN, SINIESTRO O EQUIPO...">
+            <select id="filterEstadoSelect" onchange="cambiarFiltroEstado()">
+              <option value="ACTIVAS" selected>🔧 Reparaciones / Activas (Sin entregados)</option>
+              <option value="TODOS">Todos los Estados</option>
+              <option value="Pend. Contacto (48hs)">Pend. Contacto (48hs)</option>
+              <option value="Pend. Cotización">Pend. Cotización</option>
+              <option value="Cotización Demorada">Cotización Demorada (>7d)</option>
+              <option value="Pend. Aprobación">Pend. Aprobación</option>
+              <option value="Aprobada">Aprobada</option>
+              <option value="Reparación en Curso">Reparación en Curso</option>
+              <option value="Pend. Entrega">Pend. Entrega</option>
+              <option value="Entregado">Entregado</option>
+              <option value="Ingreso por Garantía">Ingreso por Garantía</option>
+              <option value="Rechazada / Sin Reparación">Rechazada / Sin Reparación</option>
+            </select>
+            <select id="itemsPerPageSelect" onchange="cambiarCantidadPorPagina()" title="Órdenes a mostrar por página">
+              <option value="5">Mostrar: 5</option>
+              <option value="10">Mostrar: 10</option>
+              <option value="20" selected>Mostrar: 20</option>
+              <option value="50">Mostrar: 50</option>
+            </select>
+            <button type="button" class="btn-primary" id="btnExportarExcel" onclick="exportarOrdenesExcel()" style="background: #16a34a; color: white; border: none; padding: 0.65rem 1rem; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;" title="Exportar la lista actual de órdenes filtradas a Excel">📊 Exportar Excel (.xls)</button>
+          </div>
+          
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th class="sortable" onclick="ordenarPorColumna('numeroReparacion')">N° Orden <span id="sort_numeroReparacion" class="sort-indicator"></span></th>
+                  <th class="sortable" onclick="ordenarPorColumna('fecha')">Fecha <span id="sort_fecha" class="sort-indicator">▼</span></th>
+                  <th class="sortable" onclick="ordenarPorColumna('clienteNombre')">Cliente (Historial) <span id="sort_clienteNombre" class="sort-indicator"></span></th>
+                  <th>Aparato</th>
+                  <th class="sortable" onclick="ordenarPorColumna('estado')">Estado Actual <span id="sort_estado" class="sort-indicator"></span></th>
+                  <th id="thPresupuestoCol">Presupuesto</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody">
+                <tr><td colspan="7" style="text-align: center;">Cargando datos desde la nube...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- CONTROLES DE PAGINACIÓN -->
+          <div id="paginationControlsContainer" class="pagination-container"></div>
+        </div>
+      </div>
+
+      <!-- CONFIGURACIÓN DEL TALLER Y REMITOS -->
+      <div id="tabConfiguracion" class="tab-content">
+        <div class="header-bar">
+          <h1>⚙️ Configuración General del Sistema</h1>
+        </div>
+
+        <!-- NAVEGACIÓN SUPERIOR DE 5 SUB-PESTAÑAS DE CONFIGURACIÓN -->
+        <div class="arca-subtabs-nav" style="margin-bottom: 1.5rem;">
+          <button type="button" class="arca-subtab-btn active" id="btnSubtabCfg_taller" onclick="cambiarSubtabConfig('taller')">
+            🏢 Taller y Remitos
+          </button>
+          <button type="button" class="arca-subtab-btn" id="btnSubtabCfg_fiscal" onclick="cambiarSubtabConfig('fiscal')">
+            🧾 Fiscal y ARCA
+          </button>
+          <button type="button" class="arca-subtab-btn" id="btnSubtabCfg_aseguradoras" onclick="cambiarSubtabConfig('aseguradoras')">
+            🛡️ Aseguradoras
+          </button>
+          <button type="button" class="arca-subtab-btn" id="btnSubtabCfg_web" onclick="cambiarSubtabConfig('web')">
+            🌐 Web e Instagram
+          </button>
+          <button type="button" class="arca-subtab-btn" id="btnSubtabCfg_sistema" onclick="cambiarSubtabConfig('sistema')">
+            💾 Sistema y Backup
+          </button>
+        </div>
+
+        <!-- SUB-TAB 1: TALLER Y REMITOS -->
+        <div id="subtabCfg_taller" class="arca-subtab-content active" style="display: block;">
+
+        <div class="card" style="max-width: 850px;">
+          <h2>📍 Datos Comerciales y Legales (Editables a Mano)</h2>
+          <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1.2rem;">
+            Los datos cargados aquí impactan inmediatamente en los encabezados, pies de página y cláusulas de los comprobantes de ingreso y entrega.
+          </p>
+
+          <form onsubmit="guardarConfiguracionTaller(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Nombre Comercial</label>
+                <input type="text" id="cfgNombre" value="EZEQUIEL SERVICE" required>
+              </div>
+              <div class="form-group">
+                <label>Subtítulo o Rubro</label>
+                <input type="text" id="cfgSubtitulo" value="SERVICIO TÉCNICO ESPECIALIZADO" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Dirección del Taller</label>
+                <input type="text" id="cfgDireccion" value="Calle 155 N.º 1820 (e/ 69 y 70), Los Hornos, La Plata" required>
+              </div>
+              <div class="form-group">
+                <label>Teléfono / WhatsApp Oficial</label>
+                <input type="text" id="cfgTelefono" value="+54 9 221 695-6480" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Horario de Atención</label>
+                <input type="text" id="cfgHorario" value="Lunes a Viernes de 9:00 a 17:00 hs" required>
+              </div>
+              <div class="form-group">
+                <label>Sitio Web Oficial</label>
+                <input type="text" id="cfgWeb" value="ezequielservice.com" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>⚠️ Cláusula Legal de Ingreso (Presunción de Abandono y Plazos)</label>
+              <textarea id="cfgClausulaIngreso" rows="3" required>El cliente entrega el equipo para diagnóstico. Una vez comunicado el presupuesto, dispone de un plazo máximo e improrrogable de 90 DÍAS CORRIDOS para aprobar o retirar. Transcurrido dicho plazo, se considerará legalmente abandonado (Art. 2525 C.C.yC.).</textarea>
+            </div>
+
+            <div class="form-group">
+              <label>🛡️ Cláusula Legal de Salida (Garantía Escrita)</label>
+              <textarea id="cfgClausulaSalida" rows="3" required>GARANTÍA ESCRITA OFICIAL DE 90 DÍAS sobre la reparación efectuada y componentes reemplazados. La garantía no cubre roturas físicas, descargas atmosféricas posteriores ni manipulación no autorizada.</textarea>
+            </div>
+
+            <button type="submit" id="btnSaveConfig" class="btn-primary" style="margin-top: 0.5rem; padding: 0.8rem 1.4rem;">
+              💾 Guardar Configuración del Taller
+            </button>
+          </form>
+        </div>
+
+        <div class="card" style="max-width: 850px; margin-top: 1.5rem;">
+          <h2>✍️ Firma Digital Oficial de Ezequiel Service</h2>
+          <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1.2rem;">
+            Establezca la firma digital y sello oficial que se estampará automáticamente en los Informes Técnicos y Remitos emitidos en PDF.
+          </p>
+
+          <div style="background: #fafafa; border: 2px dashed #0284c7; border-radius: 10px; padding: 1.2rem; text-align: center; margin-bottom: 1rem;">
+            <div style="font-size: 0.82rem; font-weight: 700; color: #334155; margin-bottom: 0.5rem; letter-spacing: 0.5px;">
+              ✍️ DIBUJE AQUÍ LA FIRMA DIGITAL OFICIAL (TÁCTIL / MOUSE)
+            </div>
+            <p style="font-size: 0.78rem; color: #64748b; margin-top: 0; margin-bottom: 0.8rem;">
+              Esta firma se aplicará en "FIRMA Y SELLO TÉCNICO OFICIAL DE EZEQUIEL SERVICE" en comprobantes e informes.
+            </p>
+
+            <div style="max-width: 480px; margin: 0 auto; position: relative;">
+              <canvas id="canvasFirmaOficial" width="460" height="150" style="border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff; cursor: crosshair; touch-action: none; width: 100%; height: 150px; display: block; box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);"></canvas>
+            </div>
+
+            <div id="statusFirmaOficial" style="margin-top: 0.7rem; font-size: 0.83rem; font-weight: 600; color: #0284c7; min-height: 20px;">
+              Cargando firma oficial...
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap;">
+            <button type="button" class="btn-cancel" onclick="limpiarCanvasFirmaOficial()" style="padding: 0.7rem 1.2rem; display: inline-flex; align-items: center; gap: 6px;">
+              🧹 Limpiar
+            </button>
+            <button type="button" id="btnGuardarFirmaOficial" class="btn-primary" onclick="guardarFirmaOficial()" style="padding: 0.7rem 1.4rem; display: inline-flex; align-items: center; gap: 6px;">
+              💾 Guardar Firma Oficial
+            </button>
+          </div>
+        </div>
+        </div>
+
+        <!-- SUB-TAB 2: FISCAL Y ARCA -->
+        <div id="subtabCfg_fiscal" class="arca-subtab-content" style="display: none;">
+          <div class="card" style="max-width: 850px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem; flex-wrap: wrap; gap: 8px;">
+              <h2 style="margin: 0;">🧾 Datos Fiscales y Configuración ARCA / AFIP</h2>
+              <span class="status-badge" id="badgeModoConfig" style="font-size: 0.72rem; background: var(--primary); color: white;">SIMULACIÓN LOCAL</span>
+            </div>
+            <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1.2rem;">
+              Configure los datos impositivos oficiales del negocio (Razón Social, CUIT, Condición IVA, IIBB, Inicio de Actividades, Domicilio Comercial, Punto de Venta y Leyenda Comercial de Facturación ARCA).
+            </p>
+
+            <form onsubmit="guardarDatosFiscalesArca(event)">
+              <div class="form-row">
+                <div class="form-group" style="flex: 1.2;">
+                  <label>Razón Social del Emisor</label>
+                  <input type="text" id="arcaConfigRazonSocial" placeholder="Ej: GONZALEZ GERARDO EZEQUIEL" required>
+                </div>
+                <div class="form-group" style="flex: 1;">
+                  <label>Condición Fiscal del Emisor (IVA)</label>
+                  <select id="arcaConfigCondicionFiscal" onchange="onCondicionFiscalEmisorChange()" required>
+                    <option value="MONOTRIBUTO" selected>MONOTRIBUTO (Factura C / NC C)</option>
+                    <option value="RESPONSABLE_INSCRIPTO">RESPONSABLE INSCRIPTO (Facturas A y B / NC A y B)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>CUIT (11 dígitos sin guiones)</label>
+                  <input type="text" id="arcaConfigCuit" placeholder="Ej: 20351234567" maxlength="11" pattern="\d{11}" required>
+                </div>
+                <div class="form-group">
+                  <label>Ingresos Brutos (IIBB)</label>
+                  <input type="text" id="arcaConfigIIBB" placeholder="Ej: 20-35123456-7" required>
+                </div>
+                <div class="form-group">
+                  <label>Inicio de Actividades</label>
+                  <input type="date" id="arcaConfigInicioActividades" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group" style="flex: 2;">
+                  <label>Domicilio Comercial / Fiscal</label>
+                  <input type="text" id="arcaConfigDomicilio" placeholder="Ej: Calle 155 N° 1820, Los Hornos, La Plata" required>
+                </div>
+                <div class="form-group" style="flex: 1;">
+                  <label>Punto de Venta WS (ej: 2)</label>
+                  <input type="number" id="arcaConfigPtoVta" min="1" max="99999" value="2" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group" style="width: 100%;">
+                  <label>Leyenda Comercial en Factura ARCA</label>
+                  <input type="text" id="arcaConfigLeyendaFactura" placeholder="EZEQUIEL SERVICE | www.ezequielservice.com">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group" style="flex: 1;">
+                  <label>Concepto Predeterminado (ARCA)</label>
+                  <select id="arcaConfigConceptoDefault">
+                    <option value="3" selected>Productos y Servicios (3)</option>
+                    <option value="2">Servicios (2)</option>
+                    <option value="1">Productos (1)</option>
+                  </select>
+                </div>
+                <div class="form-group" style="flex: 1.2;">
+                  <label>Condición de Venta Predeterminada</label>
+                  <select id="arcaConfigCondicionVentaDefault">
+                    <option value="Otros medios de pago electrónico" selected>Otros medios de pago electrónico</option>
+                    <option value="Contado">Contado</option>
+                    <option value="Transferencia Bancaria">Transferencia Bancaria</option>
+                    <option value="Tarjeta de Débito">Tarjeta de Débito</option>
+                    <option value="Tarjeta de Crédito">Tarjeta de Crédito</option>
+                    <option value="Cuenta Corriente">Cuenta Corriente</option>
+                    <option value="Cheque">Cheque</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row" style="background: var(--input-bg); padding: 0.8rem; border-radius: 8px; border: 1px solid var(--border); margin-top: 0.5rem;">
+                <div class="form-group" style="margin: 0; width: 100%;">
+                  <label style="font-weight: 700; color: var(--primary);">Modo de Operación ARCA</label>
+                  <div style="display: flex; gap: 1.5rem; margin-top: 0.4rem; align-items: center; flex-wrap: wrap;">
+                    <label style="font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+                      <input type="radio" name="arcaModoRadio" value="SIMULACION_LOCAL" checked onchange="toggleArcaWorkerUrlInput()">
+                      <span>🧪 SIMULACIÓN LOCAL (Certificados en trámite)</span>
+                    </label>
+                    <label style="font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+                      <input type="radio" name="arcaModoRadio" value="WORKER_PRODUCCION" onchange="toggleArcaWorkerUrlInput()">
+                      <span>🚀 WORKER PRODUCCIÓN (Cloudflare Worker)</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group" id="grpArcaWorkerUrl" style="display: none; margin-top: 0.8rem;">
+                <label>URL del Cloudflare Worker (WSAA / WSFEv1)</label>
+                <input type="url" id="arcaConfigWorkerUrl" placeholder="https://arca-worker.tudominio.workers.dev">
+              </div>
+              <div style="margin-top: 1rem; text-align: right;">
+                <button type="submit" id="btnSaveDatosFiscales" class="btn-primary">💾 Guardar Datos Fiscales y ARCA</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 3: ASEGURADORAS -->
+        <div id="subtabCfg_aseguradoras" class="arca-subtab-content" style="display: none;">
+          <div class="card" style="max-width: 950px;">
+            <h2>🛡️ Catálogo y Datos Fiscales de Compañías de Seguros</h2>
+            <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1.2rem;">
+              Gestione los datos fiscales oficiales de las compañías de seguros (CUIT, Razón Social, Condición IVA, Domicilio Fiscal y Condición de Venta) para facturación directa desde las órdenes, además de las tarifas de honorarios por siniestros.
+            </p>
+
+            <form onsubmit="guardarTarifasSeguros(event)">
+              <div style="background: #f8fafc; border: 1.5px dashed #cbd5e1; border-radius: 8px; padding: 1rem; margin-bottom: 1.2rem;">
+                <h4 style="margin: 0 0 0.8rem 0; color: #334155; font-size: 0.95rem;">➕ Agregar Nueva Compañía de Seguros</h4>
+                <div class="form-row" style="margin-bottom: 0.6rem;">
+                  <div class="form-group" style="flex: 1.2;">
+                    <label style="font-size: 0.78rem;">Nombre / Alias</label>
+                    <input type="text" id="nuevaAsegNombre" placeholder="ej: Federación Patronal">
+                  </div>
+                  <div class="form-group" style="flex: 1.2;">
+                    <label style="font-size: 0.78rem;">CUIT (11 dígitos)</label>
+                    <div style="display: flex; gap: 6px;">
+                      <input type="text" id="nuevaAsegCuit" placeholder="ej: 30500049770" maxlength="11">
+                      <button type="button" class="btn-secondary" onclick="consultarCuitNuevaAseguradora()" title="Buscar CUIT en Padrón AFIP/ARCA" style="padding: 0 0.6rem; min-width: 38px;">🔍</button>
+                    </div>
+                  </div>
+                  <div class="form-group" style="flex: 1.8;">
+                    <label style="font-size: 0.78rem;">Razón Social Exacta</label>
+                    <input type="text" id="nuevaAsegRazonSocial" placeholder="ej: FEDERACION PATRONAL SEGUROS S.A.">
+                  </div>
+                </div>
+                <div class="form-row" style="margin-bottom: 0.6rem;">
+                  <div class="form-group" style="flex: 1.2;">
+                    <label style="font-size: 0.78rem;">Condición IVA</label>
+                    <select id="nuevaAsegCondicionIva">
+                      <option value="Responsable Inscripto" selected>Responsable Inscripto</option>
+                      <option value="Exento">Exento</option>
+                      <option value="Responsable Monotributo">Responsable Monotributo</option>
+                      <option value="Consumidor Final">Consumidor Final</option>
+                    </select>
+                  </div>
+                  <div class="form-group" style="flex: 1.8;">
+                    <label style="font-size: 0.78rem;">Domicilio Fiscal</label>
+                    <input type="text" id="nuevaAsegDomicilioFiscal" placeholder="ej: Av. 51 N° 770, La Plata">
+                  </div>
+                  <div class="form-group" style="flex: 1.2;">
+                    <label style="font-size: 0.78rem;">Condición de Venta</label>
+                    <select id="nuevaAsegCondicionVenta">
+                      <option value="Otros medios de pago electrónico" selected>Otros medios de pago electrónico</option>
+                      <option value="Cuenta Corriente">Cuenta Corriente</option>
+                      <option value="Transferencia Bancaria">Transferencia Bancaria</option>
+                      <option value="Contado">Contado</option>
+                      <option value="Cheque">Cheque</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-row" style="margin-bottom: 0; align-items: flex-end;">
+                  <div class="form-group" style="flex: 1;">
+                    <label style="font-size: 0.78rem;">Honorario Rechazo ($)</label>
+                    <input type="number" id="nuevaAsegRechazado" placeholder="0" min="0" step="500">
+                  </div>
+                  <div class="form-group" style="flex: 1;">
+                    <label style="font-size: 0.78rem;">Honorario Indemnización ($)</label>
+                    <input type="number" id="nuevaAsegIndemnizacion" placeholder="0" min="0" step="500">
+                  </div>
+                  <div class="form-group" style="flex: 0 0 auto;">
+                    <button type="button" class="btn-primary" onclick="agregarCompaniaTarifa()" style="padding: 0.6rem 1rem;">➕ Agregar Compañía</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="table-wrapper table-tarifas-wrapper" style="overflow-x: auto;">
+                <table class="data-table tabla-tarifas-seguros" style="width: 100%; margin-bottom: 1rem; font-size: 0.85rem;">
+                  <thead>
+                    <tr>
+                      <th style="min-width: 140px;">Nombre / Alias</th>
+                      <th style="min-width: 280px;">Datos Fiscales (CUIT / Razón Social / IVA / Domicilio / Venta)</th>
+                      <th style="width: 120px;">Hon. Rechazo ($)</th>
+                      <th style="width: 120px;">Hon. Indemnización ($)</th>
+                      <th style="width: 130px; text-align: center;">Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tarifasSegurosTableBody">
+                    <!-- Filas dinámicas generadas por JS desde Firestore ('configuracion/aseguradoras') -->
+                  </tbody>
+                </table>
+              </div>
+
+              <button type="submit" id="btnSaveTarifas" class="btn-primary" style="padding: 0.8rem 1.4rem;">
+                💾 Guardar Catálogo de Aseguradoras
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 4: WEB E INSTAGRAM -->
+        <div id="subtabCfg_web" class="arca-subtab-content" style="display: none;">
+          <div class="card" style="max-width: 850px;">
+            <h2>🌐 Publicaciones de Instagram en Portada (@ezequielservicelp)</h2>
+            <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1.2rem;">
+              Cargue las 3 publicaciones de Instagram de @ezequielservicelp que desea destacar en la portada principal ("Trabajos Realizados y Casos de Éxito"). Pegue el link limpio de cada post junto con un título breve y una miniatura/imagen opcional de respaldo.
+            </p>
+
+            <form onsubmit="guardarPublicacionesInstagram(event)">
+              <!-- Post 1 -->
+              <div style="background: var(--input-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; margin-bottom: 1.2rem;">
+                <div class="form-group" style="margin-bottom: 0.8rem;">
+                  <label style="font-weight: 700; color: var(--primary);">📌 Publicación 1 - Destacada</label>
+                  <input type="text" id="cfgInstaPost1" placeholder="https://www.instagram.com/p/..." value="https://www.instagram.com/p/DfQUj1KMLnH/" required>
+                </div>
+                <div class="form-row" style="margin-bottom: 0;">
+                  <div class="form-group" style="flex: 1;">
+                    <label style="font-size: 0.8rem;">Título Breve (Opcional)</label>
+                    <input type="text" id="cfgInstaTitulo1" placeholder="ej: Cambio de Pantalla Smart TV 65'">
+                  </div>
+                  <div class="form-group" style="flex: 1;">
+                    <label style="font-size: 0.8rem;">Imagen / Miniatura Respaldo URL (Opcional)</label>
+                    <input type="url" id="cfgInstaImg1" placeholder="https://...">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Post 2 -->
+              <div style="background: var(--input-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; margin-bottom: 1.2rem;">
+                <div class="form-group" style="margin-bottom: 0.8rem;">
+                  <label style="font-weight: 700; color: var(--primary);">📌 Publicación 2</label>
+                  <input type="text" id="cfgInstaPost2" placeholder="https://www.instagram.com/p/..." value="https://www.instagram.com/p/DfQVVEHsLVa/" required>
+                </div>
+                <div class="form-row" style="margin-bottom: 0;">
+                  <div class="form-group" style="flex: 1;">
+                    <label style="font-size: 0.8rem;">Título Breve (Opcional)</label>
+                    <input type="text" id="cfgInstaTitulo2" placeholder="ej: Reparación de Fuente LG OLED">
+                  </div>
+                  <div class="form-group" style="flex: 1;">
+                    <label style="font-size: 0.8rem;">Imagen / Miniatura Respaldo URL (Opcional)</label>
+                    <input type="url" id="cfgInstaImg2" placeholder="https://...">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Post 3 -->
+              <div style="background: var(--input-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; margin-bottom: 1.2rem;">
+                <div class="form-group" style="margin-bottom: 0.8rem;">
+                  <label style="font-weight: 700; color: var(--primary);">📌 Publicación 3</label>
+                  <input type="text" id="cfgInstaPost3" placeholder="https://www.instagram.com/p/..." value="https://www.instagram.com/p/DfNuETYMeuA/" required>
+                </div>
+                <div class="form-row" style="margin-bottom: 0;">
+                  <div class="form-group" style="flex: 1;">
+                    <label style="font-size: 0.8rem;">Título Breve (Opcional)</label>
+                    <input type="text" id="cfgInstaTitulo3" placeholder="ej: Peritaje Técnico Siniestro Aseguradora">
+                  </div>
+                  <div class="form-group" style="flex: 1;">
+                    <label style="font-size: 0.8rem;">Imagen / Miniatura Respaldo URL (Opcional)</label>
+                    <input type="url" id="cfgInstaImg3" placeholder="https://...">
+                  </div>
+                </div>
+              </div>
+
+              <div id="statusInstagramSave" style="display: none; margin-bottom: 1rem; font-weight: 600; font-size: 0.9rem;"></div>
+
+              <button type="submit" id="btnSaveInstagram" class="btn-primary" style="padding: 0.8rem 1.4rem;">
+                💾 Guardar Publicaciones
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 5: SISTEMA Y BACKUP -->
+        <div id="subtabCfg_sistema" class="arca-subtab-content" style="display: none;">
+          <div class="card" style="max-width: 850px;">
+            <h2>💾 Copia de Seguridad y Restauración (Backup JSON)</h2>
+            <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1.2rem;">
+              Exporte un archivo de respaldo completo en formato JSON con todas las órdenes y configuraciones del taller, o restaure datos guardados previamente.
+            </p>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 1rem;">
+              <!-- Exportar -->
+              <div style="background: #f0f9ff; border: 1.5px solid #0284c7; border-radius: 10px; padding: 1.2rem;">
+                <h3 style="margin-top: 0; color: #0369a1; font-size: 1rem;">📥 Exportar Backup (.json)</h3>
+                <p style="font-size: 0.8rem; color: #475569; margin-bottom: 1rem;">
+                  Genera una copia en tiempo real de todas las órdenes de trabajo, datos de clientes, tarifas y configuraciones en un archivo descargable.
+                </p>
+                <button type="button" id="btnExportarBackupJson" class="btn-primary" onclick="exportarBackupJSON()" style="width: 100%; justify-content: center;">
+                  📥 Exportar Copia de Seguridad (.json)
+                </button>
+              </div>
+
+              <!-- Restaurar -->
+              <div style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 1.2rem;">
+                <h3 style="margin-top: 0; color: #334155; font-size: 1rem;">📤 Restaurar desde Backup (.json)</h3>
+                <p style="font-size: 0.8rem; color: #475569; margin-bottom: 0.8rem;">
+                  Selecciona un archivo JSON exportado con anterioridad para sincronizar o restaurar registros.
+                </p>
+                <input type="file" id="inputBackupJson" accept=".json" style="width: 100%; margin-bottom: 0.8rem; font-size: 0.82rem;">
+                <button type="button" class="btn-secondary" onclick="restaurarBackupJSON()" style="width: 100%; justify-content: center; background: #475569; color: white;">
+                  📤 Restaurar Sistema desde JSON
+                </button>
+              </div>
+            </div>
+
+            <div id="statusBackupJSON" style="display: none; padding: 0.75rem; border-radius: 8px; font-weight: 600; font-size: 0.85rem; margin-top: 0.5rem;"></div>
+          </div>
+
+          <!-- PAPELERA DE ÓRDENES ELIMINADAS (SOLO ADMIN) -->
+          <div class="card" style="max-width: 850px; margin-top: 1.5rem;">
+            <h2>🗑️ Papelera de Órdenes Eliminadas</h2>
+            <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1.2rem;">
+              Se muestran las órdenes enviadas a la papelera (borrado lógico). Los administradores pueden restaurarlas para devolverlas a la vista principal.
+            </p>
+
+            <div style="overflow-x: auto;">
+              <table class="data-table" style="width: 100%;">
+                <thead>
+                  <tr>
+                    <th>N° Orden</th>
+                    <th>Fecha Ingreso</th>
+                    <th>Cliente</th>
+                    <th>Equipo</th>
+                    <th>Eliminado Por / Fecha</th>
+                    <th style="width: 160px; text-align: center;">Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="papeleraTableBody">
+                  <tr><td colspan="6" style="text-align: center; color: #64748b; padding: 1rem;">Cargando órdenes eliminadas...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TELEMETRÍA Y MAPA / RUTAS -->
+      <div id="tabMetricasWeb" class="tab-content">
+        <div class="header-bar">
+          <h1>📍 Planificador de Rutas & Métricas del Negocio</h1>
+        </div>
+
+        <div class="arca-subtabs-nav" style="margin-bottom: 1.2rem; display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="arca-subtab-btn active" id="btnSubtabMetricasRuta" onclick="cambiarSubtabMetricas('ruta')">
+            🚗 Planificador de Rutas / Hoja de Calle
+          </button>
+          <button type="button" class="arca-subtab-btn" id="btnSubtabMetricasStats" onclick="cambiarSubtabMetricas('stats')">
+            📊 Métricas & Cobertura
+          </button>
+        </div>
+
+        <!-- SUBTAB 1: PLANIFICADOR DE RUTAS / HOJA DE CALLE (SPOKE/CIRCUIT) -->
+        <div id="subtabMetricasRuta" class="arca-subtab-content active" style="display: block;">
+          <div class="card" style="margin-bottom: 1.2rem;">
+            <div class="ruta-top-bar" style="display: flex; flex-direction: column; gap: 10px;">
+              <!-- BARRA DE ACCIONES Y BOTÓN CONFIGURACIÓN EN MÓVIL -->
+              <div style="display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+                <button type="button" class="btn-ruta-config-toggle" id="btnToggleConfigRuta" onclick="toggleConfigRutaMovil()">
+                  ⚙️ Configurar ruta y agregar paradas <span id="iconToggleConfigRuta">▾</span>
+                </button>
+                <div class="ruta-actions-buttons" style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                  <button type="button" class="btn-success" id="btnIniciarRecorrido" onclick="iniciarModoRecorrido()" style="background: #16a34a; color: white; padding: 0.55rem 1.1rem; font-size: 0.88rem; font-weight: 800; border-radius: 8px; border: none; cursor: pointer; box-shadow: 0 4px 10px rgba(22,163,74,0.3); display: flex; align-items: center; gap: 6px;">
+                    ▶ Iniciar Recorrido
+                  </button>
+                  <button type="button" class="btn-primary" id="btnOptimizarRuta" onclick="optimizarRutaGoogle()" style="background: #0284c7; color: white; padding: 0.55rem 1.1rem; font-size: 0.88rem; font-weight: 700; border-radius: 8px; border: none; cursor: pointer;">
+                    ⚡ Optimizar Ruta
+                  </button>
+                  <button type="button" class="btn-secondary" id="btnAbrirGoogleMaps" onclick="abrirRutaEnGoogleMaps()" style="background: var(--input-bg); color: var(--text-main); border: 1.5px solid var(--border); padding: 0.55rem 1.1rem; font-size: 0.88rem; font-weight: 700; border-radius: 8px; cursor: pointer;">
+                    🚀 Abrir en Google Maps
+                  </button>
+                </div>
+              </div>
+
+              <!-- CONTENEDOR COLAPSABLE DE CONFIGURACIÓN -->
+              <div id="rutaConfigContainer" class="ruta-config-collapsible">
+                <div style="display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; padding-top: 0.6rem; border-top: 1px solid var(--border);">
+                  <div>
+                    <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 4px;">📅 Fecha de Ruta:</label>
+                  <input type="date" id="rutaFechaInput" onchange="cargarOrdenesRuta()" style="padding: 0.45rem 0.6rem; border: 1.5px solid var(--border); border-radius: 8px; font-size: 0.88rem; outline: none; background: var(--input-bg); color: var(--input-text);">
+                </div>
+
+                <div>
+                  <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 4px;">🚩 Salida desde:</label>
+                  <div style="display: flex; gap: 4px; align-items: center; flex-wrap: wrap;">
+                    <input type="text" id="rutaSalidaOrigenInput" value="Calle 155 N° 1820, La Plata" onchange="guardarConfigRutaGlobal(); renderizarModuloRuta();" style="min-width: 190px; padding: 0.45rem 0.6rem; border: 1.5px solid var(--border); border-radius: 8px; font-size: 0.88rem; outline: none; background: var(--input-bg); color: var(--input-text);">
+                    <button type="button" class="btn-secondary" onclick="usarMiUbicacionComoOrigen()" style="padding: 0.45rem 0.6rem; font-size: 0.78rem; font-weight: 600; white-space: nowrap;" title="Usar mi ubicación GPS actual como salida">📍 Usar mi ubicación</button>
+                  </div>
+                </div>
+
+                <div>
+                  <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 4px;">🚚 Hora salida:</label>
+                  <div style="display: flex; gap: 4px; align-items: center;">
+                    <input type="time" id="rutaHoraSalidaTaller" value="" placeholder="salir ahora" onchange="guardarConfigRutaGlobal(); renderizarModuloRuta();" style="padding: 0.45rem 0.6rem; border: 1.5px solid var(--border); border-radius: 8px; font-size: 0.88rem; outline: none; background: var(--input-bg); color: var(--input-text);">
+                    <button type="button" class="btn-secondary" onclick="establecerHoraSalidaAhora()" style="padding: 0.45rem 0.6rem; font-size: 0.78rem; font-weight: 600; white-space: nowrap;" title="Usar hora actual / Limpiar">Ahora</button>
+                  </div>
+                  <small style="display: block; font-size: 0.72rem; color: var(--text-muted); margin-top: 2px;">Vacío = salir ahora</small>
+                </div>
+
+                <div>
+                  <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 4px;">🏁 Llegada / Destino final:</label>
+                  <div style="display: flex; gap: 4px; align-items: center;">
+                    <input type="text" id="rutaLlegadaDestinoInput" value="Calle 155 N° 1820, La Plata" onchange="guardarConfigRutaGlobal(); renderizarModuloRuta();" style="min-width: 190px; padding: 0.45rem 0.6rem; border: 1.5px solid var(--border); border-radius: 8px; font-size: 0.88rem; outline: none; background: var(--input-bg); color: var(--input-text);">
+                    <button type="button" class="btn-secondary" onclick="copiarSalidaALlegada()" style="padding: 0.45rem 0.6rem; font-size: 0.78rem; font-weight: 600; white-space: nowrap;" title="Copiar dirección de salida">Igual a salida</button>
+                  </div>
+                </div>
+
+                <div>
+                  <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 4px;">⏱️ Hora límite llegada:</label>
+                  <input type="time" id="rutaHoraLimiteLlegada" value="" onchange="guardarConfigRutaGlobal(); renderizarModuloRuta();" style="padding: 0.45rem 0.6rem; border: 1.5px solid var(--border); border-radius: 8px; font-size: 0.88rem; outline: none; background: var(--input-bg); color: var(--input-text);">
+                  <small style="display: block; font-size: 0.72rem; color: var(--text-muted); margin-top: 2px;">Vacío = sin límite</small>
+                </div>
+
+                <div>
+                  <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 4px;">⏱️ Tiempo base cliente (min):</label>
+                  <input type="number" id="rutaTiempoBaseMin" value="15" min="1" max="180" onchange="guardarConfigRutaGlobal(); renderizarModuloRuta();" style="width: 75px; padding: 0.45rem 0.6rem; border: 1.5px solid var(--border); border-radius: 8px; font-size: 0.88rem; outline: none; background: var(--input-bg); color: var(--input-text);">
+                </div>
+
+                <div>
+                  <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 4px;">🔍 Tipo de Visita:</label>
+                  <select id="rutaFiltroTipo" onchange="renderizarModuloRuta()" style="padding: 0.45rem 0.6rem; border: 1.5px solid var(--border); border-radius: 8px; font-size: 0.88rem; outline: none; background: var(--input-bg); color: var(--input-text);">
+                    <option value="TODAS">Todas las paradas</option>
+                    <option value="Retiro">Retiros</option>
+                    <option value="Entrega">Entregas</option>
+                    <option value="Visita Técnica">Visitas Técnicas</option>
+                    <option value="EXTRA">Paradas Extras</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 4px;">➕ Agregar Orden / Extra:</label>
+                  <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                    <select id="rutaAgregarOrdenSelect" style="max-width: 220px; padding: 0.45rem 0.6rem; border: 1.5px solid var(--border); border-radius: 8px; font-size: 0.85rem; outline: none; background: var(--input-bg); color: var(--input-text);">
+                      <option value="">-- Seleccionar orden --</option>
+                    </select>
+                    <button type="button" class="btn-secondary" onclick="agregarOrdenARutaSeleccionada()" style="padding: 0.45rem 0.75rem; font-size: 0.85rem;">➕ Agregar Orden</button>
+                    <button type="button" onclick="abrirModalParadaExtra()" style="padding: 0.45rem 0.75rem; font-size: 0.85rem; background: #8b5cf6; color: white; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; white-space: nowrap;">➕ Parada Extra</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+              <!-- BARRA DE RESUMEN RÁPIDO DEL RECORRIDO -->
+              <div id="rutaResumenBarra" style="margin-top: 0.9rem; padding: 0.75rem 1.2rem; background: var(--bg-body, #f8fafc); border: 1.5px solid var(--border, #cbd5e1); border-radius: 10px; display: flex; align-items: center; justify-content: space-around; flex-wrap: wrap; gap: 0.9rem;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <span style="font-size: 1.25rem;">🕒</span>
+                  <div>
+                    <div style="font-size: 0.7rem; color: var(--text-muted, #64748b); text-transform: uppercase; font-weight: 700;">Salida</div>
+                    <div id="resumenSalidaTomada" style="font-size: 0.88rem; font-weight: 800; color: #0284c7;">🕒 Salida tomada: --:--</div>
+                  </div>
+                </div>
+                <div style="height: 24px; width: 1px; background: var(--border, #cbd5e1);"></div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <span style="font-size: 1.25rem;">📏</span>
+                  <div>
+                    <div style="font-size: 0.7rem; color: var(--text-muted, #64748b); text-transform: uppercase; font-weight: 700;">Distancia Total</div>
+                    <div id="resumenDistanciaTotal" style="font-size: 0.95rem; font-weight: 800; color: var(--text-main, #0f172a);">0.0 km</div>
+                  </div>
+                </div>
+                <div style="height: 24px; width: 1px; background: var(--border, #cbd5e1);"></div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <span style="font-size: 1.25rem;">⏱️</span>
+                  <div>
+                    <div style="font-size: 0.7rem; color: var(--text-muted, #64748b); text-transform: uppercase; font-weight: 700;">Tiempo Est. Viaje</div>
+                    <div id="resumenTiempoTotal" style="font-size: 0.95rem; font-weight: 800; color: var(--text-main, #0f172a);">0 min</div>
+                  </div>
+                </div>
+                <div style="height: 24px; width: 1px; background: var(--border, #cbd5e1);"></div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <span style="font-size: 1.25rem;">🎯</span>
+                  <div>
+                    <div style="font-size: 0.7rem; color: var(--text-muted, #64748b); text-transform: uppercase; font-weight: 700;">Paradas</div>
+                    <div id="resumenParadasSt" style="font-size: 0.95rem; font-weight: 800; color: var(--text-main, #0f172a);">0 activas / 0 omitidas</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ruta-grid-container">
+            <!-- COLUMNA IZQUIERDA: LISTA DE PARADAS (ESTILO SPOKE) -->
+            <div class="ruta-stops-column">
+              <div class="card" style="margin-bottom: 0; padding: 1rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem; border-bottom: 1px solid var(--border); padding-bottom: 0.6rem;">
+                  <h3 style="margin: 0; font-size: 1rem; color: var(--text-main);">📍 Paradas (<span id="paradasCount">0</span>)</h3>
+                  <span style="font-size: 0.78rem; color: var(--text-muted); font-weight: 600;">Taller: Calle 155 N° 1820</span>
+                </div>
+                <div id="rutaListaStops" class="ruta-stops-list" style="max-height: 600px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;">
+                  <div style="text-align: center; color: var(--text-muted); padding: 2rem 1rem;">Cargando paradas...</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- COLUMNA DERECHA: MAPA INTERACTIVO GOOGLE MAPS -->
+            <div class="ruta-map-column">
+              <div class="card" style="margin-bottom: 0; padding: 0.8rem; position: relative;">
+                <button type="button" id="btnToggleTrafico" onclick="toggleTraficoLayer()" style="position: absolute; top: 20px; right: 20px; z-index: 10; background: #ffffff; color: #1e293b; border: 1.5px solid #cbd5e1; padding: 6px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; box-shadow: 0 2px 6px rgba(0,0,0,0.15); cursor: pointer; display: flex; align-items: center; gap: 6px;">🚦 Tráfico en vivo</button>
+                <button type="button" id="btnMiUbicacionGps" onclick="toggleSeguimientoGPS()" style="position: absolute; bottom: 24px; right: 24px; z-index: 10; background: #ffffff; color: #0284c7; border: 1.5px solid #0284c7; padding: 8px 14px; border-radius: 25px; font-size: 0.85rem; font-weight: 800; box-shadow: 0 4px 12px rgba(0,0,0,0.2); cursor: pointer; display: flex; align-items: center; gap: 6px;">📍 Mi ubicación</button>
+                <div id="rutaMapErrorNotice" style="display: none; background: #fee2e2; color: #991b1b; border: 1.5px solid #fca5a5; padding: 10px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-right: 140px;">
+                  ⚠️ <span id="rutaMapErrorNoticeText"></span>
+                </div>
+                <div id="rutaAjustarOverlay" style="display: none; position: absolute; top: 20px; left: 50%; transform: translateX(-50%); z-index: 1000; background: #0f172a; color: #ffffff; padding: 10px 16px; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.35); align-items: center; gap: 12px; font-size: 0.85rem; font-weight: 600;">
+                  <span>📍 Arrastrá el marcador al domicilio exacto y soltalo</span>
+                  <button type="button" id="btnGuardarUbicacionManual" onclick="guardarUbicacionManual()" style="background: #22c55e; color: white; border: none; padding: 6px 12px; border-radius: 6px; font-weight: 700; cursor: pointer;">💾 Guardar ubicación</button>
+                  <button type="button" onclick="cancelarAjusteUbicacion()" style="background: #64748b; color: white; border: none; padding: 6px 10px; border-radius: 6px; font-weight: 600; cursor: pointer;">✕</button>
+                </div>
+                <div id="rutaGoogleMap" style="width: 100%; height: 580px; border-radius: 10px; background: #e2e8f0;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BARRA / TARJETA FIJA INFERIOR - MODO RECORRIDO EN VIVO (MOBILE SPOKE / CIRCUIT STYLE) -->
+          <div id="barraModoRecorrido" class="modo-recorrido-bar" style="display: none;">
+            <div class="recorrido-card-inner">
+              <div class="recorrido-header">
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                  <span id="recorridoBadgeNum" class="recorrido-badge">PARADA 1 DE 5</span>
+                  <span id="recorridoBadgeTipo" class="recorrido-badge-tipo">📦 RETIRO</span>
+                </div>
+                <button type="button" class="btn-finalizar-recorrido" onclick="finalizarModoRecorrido()">⏹ Finalizar Recorrido</button>
+              </div>
+              <div class="recorrido-info">
+                <div id="recorridoClienteNombre" class="recorrido-cliente">👤 Cliente</div>
+                <div id="recorridoEquipoInfo" class="recorrido-equipo">📱 Equipo</div>
+                <div id="recorridoDireccion" class="recorrido-dir">📍 Dirección</div>
+                <div id="recorridoTiempoEstimado" class="recorrido-eta">🕒 Llegada est: --:-- · 🚗 A -- min (-- km) del punto anterior</div>
+                <div id="recorridoEstadiaTimer" class="recorrido-timer" style="display: none;">⏱️ Tiempo en cliente: 00:00 (Llegó a las --:--)</div>
+              </div>
+              <div class="recorrido-actions-grid">
+                <button type="button" id="btnRecorridoNavegar" class="btn-rec-action btn-rec-nav" onclick="navegarParadaActual()">
+                  <span style="font-size: 1.1rem;">🧭</span> Navegar aquí
+                </button>
+                <button type="button" id="btnRecorridoWA" class="btn-rec-action btn-rec-wa" onclick="enviarWAEnCamino()">
+                  <span style="font-size: 1.1rem;">📲</span> WA
+                </button>
+                <button type="button" id="btnRecorridoLlegue" class="btn-rec-action btn-rec-llegue" onclick="marcarLlegadaParadaActual()">
+                  <span style="font-size: 1.1rem;">✅</span> Llegué
+                </button>
+                <button type="button" id="btnRecorridoSiguiente" class="btn-rec-action btn-rec-sig" onclick="avanzarSiguienteParada()">
+                  <span style="font-size: 1.1rem;">➡️</span> Siguiente parada
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBTAB 2: MÉTRICAS Y COBERTURA -->
+        <div id="subtabMetricasStats" class="arca-subtab-content" style="display: none;">
+        <div class="kpi-grid">
+          <div class="kpi-card" style="border-left-color: #22c55e;">
+            <h4>Tasa Contacto WhatsApp</h4>
+            <div class="val" id="metricTasaWA">0%</div>
+          </div>
+          <div class="kpi-card" style="border-left-color: #0284c7;">
+            <h4>Total Órdenes del Mes</h4>
+            <div class="val" id="metricOrdenesMes">0</div>
+          </div>
+          <div class="kpi-card" style="border-left-color: #f59e0b;">
+            <h4>Aseguradoras vs. Particulares</h4>
+            <div class="val" id="metricAsegVsPart">0% / 0%</div>
+          </div>
+          <div class="kpi-card" style="border-left-color: var(--primary);">
+            <h4>Ticket Promedio</h4>
+            <div class="val" id="metricTicketPromedio">$ 0</div>
+          </div>
+        </div>
+
+        <div class="map-ranking-grid">
+          <div class="card" style="margin-bottom: 0;">
+            <h2>🗺️ Cobertura Gran La Plata (Google Maps)</h2>
+            <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 0.6rem;">
+              Zona de cobertura operativa y servicio técnico a domicilio en La Plata y Gran La Plata.
+            </p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 0.75rem; font-size: 0.76rem; font-weight: 700; background: var(--input-bg); padding: 0.4rem 0.6rem; border-radius: 6px; border: 1px solid var(--border);">
+              <span style="display: inline-flex; align-items: center; gap: 4px; color: #0284c7;"><span style="width: 10px; height: 10px; border-radius: 50%; background: #0284c7; display: inline-block;"></span> Servicio Taller</span>
+              <span style="display: inline-flex; align-items: center; gap: 4px; color: #22c55e;"><span style="width: 10px; height: 10px; border-radius: 50%; background: #22c55e; display: inline-block;"></span> Servicio Domicilio</span>
+              <span style="display: inline-flex; align-items: center; gap: 4px; color: #8b5cf6;"><span style="width: 10px; height: 10px; border-radius: 50%; background: #8b5cf6; display: inline-block;"></span> Consulta Web (GPS Exacto)</span>
+              <span style="display: inline-flex; align-items: center; gap: 4px; color: #f97316;"><span style="width: 10px; height: 10px; border-radius: 50%; background: #f97316; display: inline-block;"></span> Consulta Web (IP Aprox.)</span>
+            </div>
+            <div class="google-map-wrapper">
+              <div id="mapaCoberturaMetricas" style="width: 100%; height: 100%; border-radius: 12px; overflow: hidden;"></div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom: 0;">
+            <h2>📊 Ranking de Zonas y Localidades con más Servicios</h2>
+            <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">
+              Distribución de servicios a domicilio calculada automáticamente desde órdenes en Firestore.
+            </p>
+            <div id="rankingZonasContainer" class="ranking-zonas-list">
+              <div style="text-align: center; color: #64748b; padding: 1.5rem;">Cargando ranking de zonas...</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 1.2rem;">
+          <h3>📜 Registro en Vivo de Actividad Web</h3>
+          <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 0.8rem;">
+            Eventos de interacción en el sitio web (clics en WhatsApp, consultas de ubicación y visitas).
+          </p>
+
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1rem;" id="filtroMetricasWebGroup">
+            <button type="button" class="btn-filter-metric active" onclick="filtrarTablaMetricas('TODAS', this)">Todas</button>
+            <button type="button" class="btn-filter-metric" onclick="filtrarTablaMetricas('VISITAS', this)">👁️ Visitas Web</button>
+            <button type="button" class="btn-filter-metric" onclick="filtrarTablaMetricas('WHATSAPP', this)">💬 Clics WhatsApp</button>
+            <button type="button" class="btn-filter-metric" onclick="filtrarTablaMetricas('GPS', this)">📍 Consultas con GPS</button>
+          </div>
+
+          <div class="table-wrapper" style="max-height: 400px; overflow-y: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fecha y Hora</th>
+                  <th>Acción Realizada</th>
+                  <th>Ubicación</th>
+                  <th>Origen Ubicación</th>
+                  <th>Dispositivo</th>
+                </tr>
+              </thead>
+              <tbody id="tablaMetricasWebBody">
+                <tr><td colspan="5" style="text-align: center;">Cargando eventos...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+      <!-- DIAGNÓSTICO -->
+      <div id="tabDiagnostico" class="tab-content">
+        <div class="header-bar">
+          <h1>Diagnóstico Técnico & Evaluación Claims</h1>
+        </div>
+
+        <div class="card" style="max-width: 1100px; margin: 0 auto;">
+          <h2>🛠️ Cargar Informe Técnico y Evaluación de Siniestro</h2>
+          <form onsubmit="guardarDiagnosticoTecnico(event)">
+            <div class="diag-grid-container">
+              <!-- COLUMNA IZQUIERDA (50%) -->
+              <div class="diag-col">
+                <div class="form-group">
+                  <label>Seleccionar Orden a Diagnosticar</label>
+                  <input type="text" id="diagSearchInput" list="diagDatalist" placeholder="Escriba N° orden o cliente..." onchange="cargarDatosEnDiagnostico()" required>
+                  <datalist id="diagDatalist"></datalist>
+                </div>
+
+                <!-- GALERÍA VISUAL DE FOTOS EVIDENCIA EN DIAGNÓSTICO (con subida y ampliación) -->
+                <div class="form-group" id="diagFotosGroup" style="margin-bottom: 1rem;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                    <label style="margin-bottom: 0;">📷 Fotos Evidencia de la Orden</label>
+                    <label for="diagFotoInput" class="btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.78rem; background: #0284c7; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
+                      ➕ Subir Fotos
+                    </label>
+                    <input type="file" id="diagFotoInput" accept="image/*" multiple onchange="subirFotosDiagnostico(event)" style="display: none;">
+                  </div>
+                  <div id="diagGaleriaFotos" class="photo-gallery" style="display: flex; gap: 8px; flex-wrap: wrap; padding: 10px; background: #f8fafc; border: 1.5px dashed #cbd5e1; border-radius: 8px; min-height: 60px; align-items: center;">
+                    <span style="font-size: 0.82rem; color: #94a3b8; font-style: italic;">Seleccione una orden para ver las fotos de evidencia...</span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label>Detalle del Diagnóstico Técnico</label>
+                  <textarea id="diagDetalle" rows="4" placeholder="Describa la falla constatada y componentes afectados..." required></textarea>
+                </div>
+              </div>
+
+              <!-- COLUMNA DERECHA (50%) -->
+              <div class="diag-col">
+                <!-- BLOQUE: EVALUACIÓN DE SINIESTRO (CLAIMS HOGAR) -->
+                <div style="background: #f0f9ff; border: 1.5px solid #0284c7; padding: 0.9rem; border-radius: 8px; margin-bottom: 1rem;">
+                  <h4 style="margin: 0 0 0.6rem 0; color: #0369a1; font-size: 0.95rem; display: flex; align-items: center; gap: 6px;">
+                    📋 Evaluación de Siniestro (Claims Hogar)
+                  </h4>
+                  <div class="form-group" style="margin-bottom: 0.8rem;">
+                    <label>Compañía de Seguros</label>
+                    <select id="diagCompania" onchange="onEvaluacionSiniestroChange()">
+                      <option value="">-- Seleccionar Compañía --</option>
+                    </select>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group" style="flex: 1;">
+                      <label>Cobertura</label>
+                      <select id="diagEvaluacionCobertura" onchange="onEvaluacionSiniestroChange()">
+                        <option value="Cubierto por póliza">🟢 Cubierto por póliza</option>
+                        <option value="Sin cobertura - Rechazo">🔴 Sin cobertura - Rechazo</option>
+                        <option value="❌ No cubierto / Sin daño de siniestro">❌ No cubierto / Sin daño de siniestro</option>
+                      </select>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                      <label>Reparabilidad</label>
+                      <select id="diagEvaluacionReparabilidad" onchange="onEvaluacionSiniestroChange()">
+                        <option value="Reparable">🛠️ Reparable</option>
+                        <option value="Indemnización - Baja técnica">💥 Indemnización - Baja técnica</option>
+                        <option value="🚫 Rechazo técnico / Equipo operativo (Sin falla)">🚫 Rechazo técnico / Equipo operativo (Sin falla)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label>Valor Reposición a Nuevo ($)</label>
+                    <input type="text" id="diagValorReposicion" placeholder="$ 0" oninput="formatearInputMoneda(this)">
+                  </div>
+                  <div id="diagEstadoDestinoContainer" class="form-group" style="display: none; margin-top: 0.8rem; margin-bottom: 0; background: #fff7ed; padding: 8px 10px; border-radius: 6px; border: 1.5px solid #fdba74;">
+                    <label style="color: #c2410c; font-weight: 700; margin-bottom: 4px;">Pasar Estado Directamente A:</label>
+                    <select id="diagEstadoDestino" style="font-weight: 700; color: #9a3412;" onchange="actualizarTextoBotonGuardarDiagnostico()">
+                      <option value="Pend. Entrega">📦 PEND. ENTREGA</option>
+                      <option value="Entregado">🤝 ENTREGADA / CERRADA</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Costo Repuestos ($)</label>
+                    <input type="text" id="diagRepuestos" placeholder="0" oninput="formatearInputMoneda(this); calcularTotalPresupuesto();">
+                  </div>
+                  <div class="form-group">
+                    <label>Mano de Obra ($)</label>
+                    <input type="text" id="diagManoObra" placeholder="0" oninput="formatearInputMoneda(this); calcularTotalPresupuesto();">
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label>Presupuesto Total al Cliente / Seguro ($)</label>
+                  <input type="text" id="diagTotal" placeholder="$ 0" oninput="formatearInputMoneda(this)" style="font-weight: 800; color: var(--primary);">
+                </div>
+
+                <div style="display: flex; gap: 8px; margin-top: 0.8rem; flex-wrap: wrap;">
+                  <button type="button" class="btn-secondary" style="background: #0284c7; flex: 1; justify-content: center; font-size: 0.85rem;" onclick="copiarInformeClaims()">
+                    📋 Copiar Informe para Claims
+                  </button>
+                  <button type="submit" id="btnGuardarDiagnostico" class="btn-primary" style="flex: 1; justify-content: center; font-size: 0.85rem;">
+                    💾 Guardar Presupuesto y Pasar a "Pend. Aprobación"
+                  </button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- ASEGURADORAS -->
+      <div id="tabAseguradoras" class="tab-content">
+        <div class="header-bar">
+          <h1>Informes Técnicos Oficiales para Seguros</h1>
+        </div>
+
+        <div class="grid-2col" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;">
+          <div class="card">
+            <h2>📄 Confección de Informe</h2>
+            <form onsubmit="generarInformeAseguradora(event)">
+              <div class="form-group">
+                <label>Buscar Orden con Siniestro</label>
+                <input type="text" id="asegSearchInput" list="asegDatalist" placeholder="Escriba para filtrar..." onchange="cargarDatosAseguradora()" required>
+                <datalist id="asegDatalist"></datalist>
+              </div>
+
+              <div class="form-group">
+                <label>Compañía de Seguros</label>
+                <select id="asegCompania" required>
+                  <option value="">-- Seleccionar Compañía --</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Causa del Daño Constatada</label>
+                <select id="asegCausa" onchange="actualizarEtiquetaPresupuestoAseguradora()">
+                  <option value="Sobretensión eléctrica / Golpe de tensión">Sobretensión eléctrica / Golpe de tensión</option>
+                  <option value="Descarga atmosférica / Rayo">Descarga atmosférica / Rayo</option>
+                  <option value="Caída, golpe o impacto accidental">Caída, golpe o impacto accidental</option>
+                  <option value="Sin daño constatado / Equipo funcionando correctamente">Sin daño constatado / Equipo funcionando correctamente</option>
+                  <option value="Desgaste natural / Daño no atribuible a siniestro">Desgaste natural / Daño no atribuible a siniestro</option>
+                  <option value="Desgaste natural / Deterioro por uso normal">Desgaste natural / Deterioro por uso normal</option>
+                  <option value="Falla de material / Vicio propio de fábrica">Falla de material / Vicio propio de fábrica</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Dictamen de Reparabilidad</label>
+                <select id="asegDictamen" onchange="actualizarEtiquetaPresupuestoAseguradora()">
+                  <option value="REPARABLE">REPARABLE (Repuestos y mano de obra viables)</option>
+                  <option value="DESTRUCCION TOTAL / IRREPARABLE">DESTRUCCIÓN TOTAL / IRREPARABLE (Daño masivo / repuesto discontinuado)</option>
+                  <option value="RECHAZO TÉCNICO">RECHAZO TÉCNICO (Equipo operativo / Sin falla de siniestro)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Detalle Técnico del Siniestro</label>
+                <textarea id="asegDetalle" rows="3" required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label id="lblAsegPresupuesto">Presupuesto Vigente de Reparación ($)</label>
+                <input type="text" id="asegPresupuesto" placeholder="$ 0" oninput="formatearInputMoneda(this)">
+              </div>
+
+              <button type="submit" id="btnGenerarInforme" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 0.5rem;">
+                📄 Generar Informe Técnico Imprimible
+              </button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2>ℹ️ Normativa de Siniestros</h2>
+            <p style="font-size: 0.9rem; color: #475569; line-height: 1.6;">
+              Los informes emitidos incluyen membrete oficial de <strong>Ezequiel Service</strong>, garantía de 90 días, firma técnica y formato homologado para peritajes de <strong>Federación Patronal</strong>, <strong>La Caja</strong>, <strong>Sancor</strong> y liquidadores de seguros.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTROL DE CAJA -->
+      <div id="tabEstadisticas" class="tab-content">
+        <div class="header-bar">
+          <h1>Control de Caja y Recaudación Diaria</h1>
+        </div>
+
+        <div class="date-filter-bar">
+          <label style="font-weight: 700; font-size: 0.85rem;">Desde:</label>
+          <input type="date" id="cajaFechaDesde">
+          
+          <label style="font-weight: 700; font-size: 0.85rem;">Hasta:</label>
+          <input type="date" id="cajaFechaHasta">
+
+          <button class="btn-primary" onclick="actualizarCajaYMetricas()">🔍 Filtrar Fechas</button>
+          <button class="btn-secondary" onclick="establecerRangoCaja('HOY')">Hoy</button>
+          <button class="btn-secondary" onclick="establecerRangoCaja('MES')">Este Mes</button>
+          <button class="btn-cancel" onclick="establecerRangoCaja('TODOS')">Ver Todo</button>
+        </div>
+
+        <!-- SECCIÓN 1: CAJA DIARIA (PARTICULARES - RENDICIÓN) -->
+        <div class="card" style="border-top: 4px solid var(--primary); margin-bottom: 2rem;">
+          <h2 style="color: var(--primary);">💵 Caja Diaria (Particulares - Rendición)</h2>
+          <p style="font-size: 0.85rem; color: #64748b; margin-top: -0.3rem; margin-bottom: 1rem;">
+            Rendición de efectivo y medios de pago cobrados a clientes particulares en el local.
+          </p>
+
+          <div class="kpi-grid">
+            <div class="kpi-card" style="border-left-color: var(--primary);">
+              <h4>Cobrado Particulares</h4>
+              <div class="val" id="kpiCajaTotal">$ 0</div>
+            </div>
+            <div class="kpi-card" style="border-left-color: #00A3E0;">
+              <h4>Equipos Entregados</h4>
+              <div class="val" id="kpiCajaEntregados">0</div>
+            </div>
+            <div class="kpi-card" style="border-left-color: #16a34a;">
+              <h4>Órdenes Particulares</h4>
+              <div class="val" id="kpiCajaIngresos">0</div>
+            </div>
+          </div>
+
+          <h3 style="margin-top: 1.2rem; font-size: 1rem;">💳 Desglose por Medios de Pago (Particulares)</h3>
+          <div class="caja-metodos-grid">
+            <div class="caja-metodo-box" style="border-top: 3px solid #16a34a;">
+              <small>💵 Efectivo</small>
+              <strong id="montoEfectivo">$ 0</strong>
+            </div>
+            <div class="caja-metodo-box" style="border-top: 3px solid #00A3E0;">
+              <small>📱 Mercado Pago / QR</small>
+              <strong id="montoMP">$ 0</strong>
+            </div>
+            <div class="caja-metodo-box" style="border-top: 3px solid #8b5cf6;">
+              <small>💳 Débito</small>
+              <strong id="montoDebito">$ 0</strong>
+            </div>
+            <div class="caja-metodo-box" style="border-top: 3px solid #ea580c;">
+              <small>💳 Crédito</small>
+              <strong id="montoCredito">$ 0</strong>
+            </div>
+            <div class="caja-metodo-box" style="border-top: 3px solid #0284c7;">
+              <small>🏦 Transferencia</small>
+              <strong id="montoTransf">$ 0</strong>
+            </div>
+          </div>
+
+          <h3 style="margin-top: 1.5rem; font-size: 1rem;">🧾 Comprobantes de Cobro Particulares Registrados</h3>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fecha de Cobro</th>
+                  <th>N° Orden</th>
+                  <th>Cliente</th>
+                  <th>Método de Pago</th>
+                  <th>Total Cobrado</th>
+                  <th>Usuario Caja</th>
+                </tr>
+              </thead>
+              <tbody id="cajaTablaBody">
+                <tr><td colspan="6" style="text-align: center;">Sin cobros en este período.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SECCIÓN 2: FACTURACIÓN Y COBROS ASEGURADORAS -->
+        <div class="card" style="border-top: 4px solid #f59e0b;">
+          <h2 style="color: #d97706;">🏢 Facturación y Cobros Aseguradoras (Claims Hogar)</h2>
+          <p style="font-size: 0.85rem; color: #64748b; margin-top: -0.3rem; margin-bottom: 1rem;">
+            Gestión de facturación y cobranzas a Compañías de Seguros por peritajes, indemnizaciones y reparaciones (No suma a la caja diaria del empleado).
+          </p>
+
+          <div class="kpi-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="kpi-card" style="border-left-color: #f59e0b;">
+              <h4>Pendiente de Facturar</h4>
+              <div class="val" id="kpiAsegPendienteFacturar" style="color: #d97706;">$ 0</div>
+              <small style="color: #64748b;"><span id="kpiAsegCountPendienteFacturar">0</span> órdenes por facturar</small>
+            </div>
+            <div class="kpi-card" style="border-left-color: #0284c7;">
+              <h4>Facturado (En Cobranza)</h4>
+              <div class="val" id="kpiAsegFacturado" style="color: #0284c7;">$ 0</div>
+              <small style="color: #64748b;"><span id="kpiAsegCountFacturado">0</span> facturas enviadas (alerta 10d)</small>
+            </div>
+            <div class="kpi-card" style="border-left-color: #16a34a;">
+              <h4>Pago Acreditado</h4>
+              <div class="val" id="kpiAsegTotalAcreditado" style="color: #16a34a;">$ 0</div>
+              <small style="color: #64748b;"><span id="kpiAsegCountAcreditado">0</span> cobros confirmados</small>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; margin-bottom: 0.8rem; flex-wrap: wrap; gap: 8px;">
+            <h3 style="font-size: 1rem; margin: 0;">📄 Registro de Facturas y Cobranzas de Aseguradoras</h3>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <label style="font-size: 0.82rem; font-weight: 700;">Filtrar Estado:</label>
+              <select id="filterSeguroEstadoSelect" onchange="actualizarCajaYMetricas()" style="padding: 0.35rem 0.65rem; border-radius: 6px; border: 1px solid #cbd5e1; font-weight: 600;">
+                <option value="TODOS">Todos los Estados</option>
+                <option value="Pendiente de Facturar">Pendiente de Facturar</option>
+                <option value="Facturado">Facturado (En Cobranza)</option>
+                <option value="Acreditado">Acreditado</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fecha Envío</th>
+                  <th>N° Orden / Cliente</th>
+                  <th>Aseguradora & Póliza</th>
+                  <th>N° Factura</th>
+                  <th>Vencimiento (10d) / Alerta</th>
+                  <th>Monto Total</th>
+                  <th>Estado de Pago</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="aseguradorasTablaBody">
+                <tr><td colspan="8" style="text-align: center;">Sin facturas de aseguradoras registradas en este período.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- INVENTARIO -->
+      <div id="tabStock" class="tab-content">
+        <div class="header-bar">
+          <h1>Inventario de Repuestos Frecuentes</h1>
+        </div>
+
+        <div class="grid-2col" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;">
+          <div class="card">
+            <h2>📦 Cargar Nuevo Repuesto / Rezago</h2>
+            <form onsubmit="guardarRepuestoStock(event)">
+              <div class="form-group">
+                <label>Nombre del Componente / Repuesto / Equipo</label>
+                <input type="text" id="stockNombre" required placeholder="Ej: Placa Main Samsung 43 / Moto-compresor">
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Categoría / Tipo</label>
+                  <select id="stockCategoria" style="font-weight: 600;">
+                    <option value="Repuesto Nuevo">✨ Repuesto Nuevo</option>
+                    <option value="Equipo en Rezago / Desarme">♻️ Equipo en Rezago / Desarme</option>
+                    <option value="Placa/Módulo Usado">🧩 Placa/Módulo Usado</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Cantidad en Stock</label>
+                  <input type="number" id="stockCantidad" required value="1" min="1">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Costo / Valor Est. ($)</label>
+                  <input type="text" id="stockCosto" oninput="formatearInputMoneda(this)" placeholder="Ej: 15.000">
+                </div>
+                <div class="form-group">
+                  <label>N° Orden / Origen (Opcional)</label>
+                  <input type="text" id="stockOrdenOrigen" placeholder="Ej: Orden 1245 / Donación">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Ubicación Física (Opcional)</label>
+                  <input type="text" id="stockUbicacion" placeholder="Ej: Estante B3 / Caja 4">
+                </div>
+                <div class="form-group">
+                  <label>Comentarios / Notas (Opcional)</label>
+                  <input type="text" id="stockNotas" placeholder="Notas sobre el estado, compatibilidad...">
+                </div>
+              </div>
+
+              <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 0.5rem;">
+                💾 Agregar al Inventario
+              </button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2>📋 Stock Disponible</h2>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Componente / Rezago</th>
+                    <th>Categoría / Origen</th>
+                    <th>Ubicación / Notas</th>
+                    <th>Cantidad</th>
+                    <th>Costo Est.</th>
+                    <th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="stockTableBody">
+                  <tr><td colspan="6" style="text-align: center;">Cargando repuestos...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FACTURACIÓN ARCA (FACTURA C - MONOTRIBUTO) -->
+      <div id="tabFacturacionArca" class="tab-content">
+        <div class="header-bar">
+          <h1>🧾 Facturación ARCA (Factura C - Monotributo)</h1>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <button class="btn-secondary" onclick="cargarFacturacionArca()" title="Actualizar datos">🔄 Actualizar</button>
+          </div>
+        </div>
+
+        <!-- 4 TARJETAS KPI SUPERIORES -->
+        <div class="arca-kpi-grid">
+          <div class="arca-kpi-card">
+            <div class="arca-kpi-title">FACTURADO MES</div>
+            <div class="arca-kpi-value" id="kpiArcaFacturadoMes">$ 0,00</div>
+            <div class="arca-kpi-sub" id="kpiArcaMesNombre">Mes actual</div>
+          </div>
+          <div class="arca-kpi-card">
+            <div class="arca-kpi-title">COMPROBANTES EMITIDOS</div>
+            <div class="arca-kpi-value" id="kpiArcaComprobantesCant">0</div>
+            <div class="arca-kpi-sub">Facturas C emitidas</div>
+          </div>
+          <div class="arca-kpi-card">
+            <div class="arca-kpi-title">PUNTO DE VENTA / ÚLTIMO N°</div>
+            <div class="arca-kpi-value" id="kpiArcaPtoVtaUltNro">00002 - N° 00000000</div>
+            <div class="arca-kpi-sub">Comprobante Tipo 11</div>
+          </div>
+          <div class="arca-kpi-card">
+            <div class="arca-kpi-title">ESTADO ARCA</div>
+            <div class="arca-kpi-value" id="kpiArcaEstadoBadge">
+              <span class="status-badge status-badge-simulacion">SIMULACIÓN LOCAL</span>
+            </div>
+            <div class="arca-kpi-sub" id="kpiArcaModoSub">Certificados en trámite</div>
+          </div>
+        </div>
+
+        <!-- ACCESO RÁPIDO A CONFIGURACIÓN FISCAL Y ARCA -->
+        <div class="card" style="margin-bottom: 1.2rem; background: var(--input-bg); border-left: 4px solid var(--primary);">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <div>
+              <h3 style="margin: 0; font-size: 1.05rem; color: var(--text-main); display: flex; align-items: center; gap: 6px;">
+                🏛️ Datos Fiscales del Emisor & Configuración ARCA
+              </h3>
+              <p style="margin: 4px 0 0 0; font-size: 0.83rem; color: #64748b;">
+                Razón Social, CUIT, Condición IVA, IIBB, Domicilio Comercial, Punto de Venta y modo de operación ARCA.
+              </p>
+            </div>
+            <div>
+              <button type="button" class="btn-secondary" onclick="cambiarTab('tabConfiguracion', document.getElementById('menuItemConfiguracion')); cambiarSubtabConfig('fiscal');" style="font-size: 0.85rem; padding: 0.55rem 1rem;">
+                ⚙️ Configurar Datos Fiscales
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- PESTAÑAS SUPERIORES DE FACTURACIÓN -->
+        <div class="arca-subtabs-nav">
+          <button type="button" class="arca-subtab-btn active" id="btnSubtabArcaEmitir" onclick="cambiarSubtabArca('emitir')">
+            ➕ Emitir Comprobante
+          </button>
+          <button type="button" class="arca-subtab-btn" id="btnSubtabArcaEmitidos" onclick="cambiarSubtabArca('emitidos')">
+            📄 Comprobantes Emitidos
+          </button>
+        </div>
+
+        <!-- PESTAÑA 1: EMITIR COMPROBANTE -->
+        <div id="subtabArcaEmitir" class="arca-subtab-content active">
+          <div class="card" style="width: 100%; box-sizing: border-box;">
+            <h2 id="arcaTituloFormEmision" style="font-size: 1.1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; margin-bottom: 1rem;">
+              ⚡ Emisión de Comprobante
+            </h2>
+            <form id="arcaFormEmision" onsubmit="emitirFacturaArca(event)">
+              <!-- Selector Tipo de Comprobante & Actividad Asociada -->
+              <div class="form-row">
+                <div class="form-group" style="flex: 1.2;">
+                  <label style="font-weight: 700; color: var(--primary);">📄 Tipo de Comprobante</label>
+                  <select id="arcaEmisionTipoCmp" onchange="onTipoCmpChange()" required style="width: 100%; font-weight: 700; border-color: var(--primary);">
+                    <!-- Poblado dinámicamente según la condición fiscal del emisor -->
+                  </select>
+                </div>
+                <div class="form-group" style="flex: 1.8;">
+                  <label style="font-weight: 700;">🏢 Actividad Asociada</label>
+                  <select id="arcaEmisionActividad" style="width: 100%; font-size: 0.82rem;" required>
+                    <option value="952100" selected>952100 - REPARACIÓN DE ARTÍCULOS ELÉCTRICOS Y ELECTRÓNICOS</option>
+                    <option value="711003">711003 - SERVICIOS DE ARQUITECTURA E INGENIERÍA Y SERVICIOS TÉCNICOS N.C.P.</option>
+                    <option value="492280">492280 - SERVICIO DE TRANSPORTE AUTOMOTOR DE CARGAS N.C.P.</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>📅 Fecha de Emisión</label>
+                  <input type="date" id="arcaEmisionFecha" required>
+                </div>
+                <div class="form-group">
+                  <label>📅 Fecha Vto. para el Pago</label>
+                  <input type="date" id="arcaEmisionFechaVtoPago" required>
+                </div>
+              </div>
+
+              <!-- Bloque Obligatorio: Comprobante Original Asociado (Notas de Crédito 13, 3, 8) -->
+              <div id="blockCbteAsociado" class="arca-cbte-asoc-block" style="display: none;">
+                <label style="font-weight: 700; color: #dc2626; display: flex; align-items: center; gap: 6px;">
+                  <span>↩️ Comprobante Original Asociado (Obligatorio)</span>
+                </label>
+                <div class="form-group" style="margin-top: 0.5rem;">
+                  <label style="font-size: 0.8rem;">Seleccionar Factura Previa de Historial</label>
+                  <select id="arcaCbteAsocSelect" onchange="onCbteAsocSelectChange(this.value)" style="width: 100%; font-size: 0.85rem;">
+                    <option value="">-- Seleccionar Factura Previa --</option>
+                  </select>
+                </div>
+                <div class="form-row" style="margin-top: 0.5rem;">
+                  <div class="form-group" style="flex: 1.2;">
+                    <label style="font-size: 0.78rem;">Tipo Comp. Original</label>
+                    <select id="arcaCbteAsocTipoCmp">
+                      <option value="11">Factura C (11)</option>
+                      <option value="12">Nota de Débito C (12)</option>
+                      <option value="13">Nota de Crédito C (13)</option>
+                      <option value="15">Recibo C (15)</option>
+                      <option value="1">Factura A (1)</option>
+                      <option value="6">Factura B (6)</option>
+                    </select>
+                  </div>
+                  <div class="form-group" style="flex: 0.8;">
+                    <label style="font-size: 0.78rem;">Pto. Venta</label>
+                    <input type="number" id="arcaCbteAsocPtoVta" min="1" max="99999" placeholder="2">
+                  </div>
+                  <div class="form-group" style="flex: 1;">
+                    <label style="font-size: 0.78rem;">N° Comprobante</label>
+                    <input type="number" id="arcaCbteAsocNroCmp" min="1" placeholder="1">
+                  </div>
+                  <div class="form-group" style="flex: 1;">
+                    <label style="font-size: 0.78rem;">Fecha Comprobante</label>
+                    <input type="date" id="arcaCbteAsocFecha">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Selector rápido Vincular Orden del Taller -->
+              <div class="form-group" style="background: rgba(232, 99, 43, 0.08); padding: 0.8rem; border-radius: 8px; border: 1px dashed var(--primary); margin-bottom: 1rem;">
+                <label style="font-weight: 700; color: var(--primary);">🔗 Vincular Orden del Taller (Opcional)</label>
+                <select id="arcaSelectOrden" onchange="vincularOrdenTallerArca(this.value)" style="width: 100%; border-color: var(--primary);">
+                  <option value="">-- Seleccionar Orden de Taller --</option>
+                </select>
+              </div>
+
+              <!-- BLOQUE MODO SEGURO (FACTURACIÓN DIRECTA A COMPAÑÍAS DE SEGUROS) -->
+              <div id="blockArcaModoSeguro" style="background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 8px; padding: 0.85rem 1rem; margin-bottom: 1.2rem; box-shadow: 0 2px 4px rgba(59, 130, 246, 0.08);">
+                <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+                  <label style="font-weight: 700; color: #1e40af; cursor: pointer; display: flex; align-items: center; gap: 10px; margin: 0; font-size: 0.95rem;">
+                    <input type="checkbox" id="chkArcaModoSeguro" onchange="onToggleArcaModoSeguro(this.checked)" style="width: 20px; height: 20px; accent-color: #2563eb; cursor: pointer;">
+                    <span>🏢 Facturar a Compañía de Seguros</span>
+                  </label>
+                  <div id="grpArcaSelectSeguro" style="display: none; flex: 1; min-width: 240px; max-width: 380px;">
+                    <select id="arcaSelectAseguradora" onchange="onSeleccionarAseguradoraFactura(this.value)" style="width: 100%; font-size: 0.88rem; font-weight: 700; border: 1.5px solid #3b82f6; border-radius: 6px; padding: 0.4rem 0.6rem; background: #ffffff; color: #1e3a8a;">
+                      <option value="">-- Seleccionar Compañía de Seguros --</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group" style="flex: 1.2;">
+                  <label>Nombre / Razón Social Receptor</label>
+                  <input type="text" id="arcaEmisionRazonSocialRec" placeholder="Ej: Juan Pérez (Opcional en Consumidor Final)">
+                </div>
+                <div class="form-group" style="flex: 1;">
+                  <label>Condición IVA Receptor</label>
+                  <select id="arcaEmisionCondicionIvaRec" onchange="onReceptorCondicionIvaChange()" required>
+                    <option value="Consumidor Final" selected>Consumidor Final</option>
+                    <option value="Responsable Monotributo">Responsable Monotributo</option>
+                    <option value="Responsable Inscripto">Responsable Inscripto</option>
+                    <option value="Exento">Exento</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group" style="flex: 1;">
+                  <label>Tipo Documento</label>
+                  <select id="arcaEmisionTipoDocRec" onchange="onTipoDocChange()" required>
+                    <option value="96" selected>DNI (96)</option>
+                    <option value="80">CUIT (80)</option>
+                    <option value="99">Consumidor Final / Sin Doc (99)</option>
+                  </select>
+                </div>
+                <div class="form-group" style="flex: 1.2;">
+                  <label>N° Documento Receptor</label>
+                  <div style="display: flex; gap: 6px;">
+                    <input type="text" id="arcaEmisionNroDocRec" placeholder="Ej: 35123456 (Opcional en Consumidor Final)" oninput="onNroDocRecInput(this)" style="flex: 1;">
+                    <button type="button" class="btn-secondary" id="btnBuscarCuitDoc" onclick="buscarDatosClientePorDoc()" title="Buscar CUIT/DNI en Padrón / Historial" style="padding: 0 0.8rem; font-size: 1rem; flex-shrink: 0; min-width: 42px;">🔍</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group" style="flex: 1.5;">
+                  <label>🏠 Domicilio del Receptor</label>
+                  <input type="text" id="arcaEmisionDomicilioRec" placeholder="Ej: Calle 155 N° 1820, La Plata">
+                </div>
+                <div class="form-group" style="flex: 1;">
+                  <label>✉️ Email del Receptor</label>
+                  <input type="email" id="arcaEmisionEmailRec" placeholder="cliente@ejemplo.com">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group" style="flex: 1;">
+                  <label>Concepto</label>
+                  <select id="arcaEmisionConcepto" onchange="onConceptoArcaChange()" required>
+                    <option value="2">Servicios (2)</option>
+                    <option value="1">Productos (1)</option>
+                    <option value="3" selected>Productos y Servicios (3)</option>
+                  </select>
+                </div>
+                <div class="form-group" style="flex: 1.2;">
+                  <label>💳 Condición de Venta</label>
+                  <select id="arcaEmisionCondicionVenta" required>
+                    <option value="Contado">Contado</option>
+                    <option value="Transferencia Bancaria">Transferencia Bancaria</option>
+                    <option value="Tarjeta de Débito">Tarjeta de Débito</option>
+                    <option value="Tarjeta de Crédito">Tarjeta de Crédito</option>
+                    <option value="Cuenta Corriente">Cuenta Corriente</option>
+                    <option value="Cheque">Cheque</option>
+                    <option value="Otros medios de pago electrónico" selected>Otros medios de pago electrónico</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row" style="background: rgba(0,0,0,0.02); padding: 0.6rem; border-radius: 6px; border: 1px dashed var(--border); margin-bottom: 0.8rem;">
+                <div class="form-group" style="flex: 1; margin: 0;">
+                  <label style="font-size: 0.78rem;">📋 Remito Asociado (Pto. Venta)</label>
+                  <input type="number" id="arcaRemitoPtoVta" min="1" max="99999" placeholder="Ej: 2" style="font-size: 0.85rem;">
+                </div>
+                <div class="form-group" style="flex: 1; margin: 0;">
+                  <label style="font-size: 0.78rem;">📋 Remito Asociado (N°)</label>
+                  <input type="number" id="arcaRemitoNro" min="1" placeholder="Ej: 154" style="font-size: 0.85rem;">
+                </div>
+              </div>
+
+              <div class="form-row" id="rowFechasServicio">
+                <div class="form-group">
+                  <label>Fecha Desde Servicio</label>
+                  <input type="date" id="arcaEmisionFechaDesde">
+                </div>
+                <div class="form-group">
+                  <label>Fecha Hasta Servicio</label>
+                  <input type="date" id="arcaEmisionFechaHasta">
+                </div>
+              </div>
+
+              <!-- Bloque IVA para Responsable Inscripto -->
+              <div id="secArcaIvaBreakdown" class="arca-iva-block" style="display: none;">
+                <label style="font-weight: 700; color: var(--primary); display: block; margin-bottom: 0.4rem;">
+                  🧮 Desglose Neto + IVA (Responsable Inscripto)
+                </label>
+                <div class="form-row">
+                  <div class="form-group" style="flex: 1;">
+                    <label>Alícuota IVA</label>
+                    <select id="arcaEmisionAlicuotaIva" onchange="calcularNetoEIvaArca('alicuota')">
+                      <option value="21" selected>21% (General)</option>
+                      <option value="10.5">10.5% (Reducido)</option>
+                      <option value="0">0% / Exento</option>
+                    </select>
+                  </div>
+                  <div class="form-group" style="flex: 1;">
+                    <label>Neto Gravado ($)</label>
+                    <input type="number" step="0.01" min="0" id="arcaEmisionNeto" placeholder="0.00" oninput="calcularNetoEIvaArca('neto')">
+                  </div>
+                  <div class="form-group" style="flex: 1;">
+                    <label>Monto IVA ($)</label>
+                    <input type="number" step="0.01" id="arcaEmisionIvaMonto" placeholder="0.00" readonly style="background: rgba(0,0,0,0.05); font-weight: 700;">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tabla Dinámica de Ítems -->
+              <div class="form-group" style="margin-top: 1rem; margin-bottom: 1rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 6px;">
+                  <label style="font-weight: 700; color: var(--primary); font-size: 0.95rem;">📦 Ítems del Comprobante</label>
+                  <button type="button" class="btn-secondary" onclick="agregarLineaItemArca()" style="padding: 0.35rem 0.7rem; font-size: 0.8rem; font-weight: 700;">➕ Agregar línea</button>
+                </div>
+                <div class="table-wrapper" style="overflow-x: auto; max-width: 100%; border: 1px solid var(--border); border-radius: 8px;">
+                  <table style="width: 100%; border-collapse: collapse; font-size: 0.78rem;" id="tablaItemsArca">
+                    <thead>
+                      <tr style="background: var(--card-header-bg, rgba(0,0,0,0.05)); text-align: left;">
+                        <th style="padding: 6px; width: 70px;">Código</th>
+                        <th style="padding: 6px; min-width: 140px;">Producto / Servicio</th>
+                        <th style="padding: 6px; width: 55px;">Cant.</th>
+                        <th style="padding: 6px; width: 85px;">U. Medida</th>
+                        <th style="padding: 6px; width: 85px;">Precio U. ($)</th>
+                        <th style="padding: 6px; width: 60px;">% Bonif.</th>
+                        <th style="padding: 6px; width: 75px;">Imp. Bonif. ($)</th>
+                        <th style="padding: 6px; width: 85px;">Subtotal ($)</th>
+                        <th style="padding: 6px; width: 35px; text-align: center;">🗑️</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbodyItemsArca">
+                      <!-- Filas agregadas dinámicamente -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="form-row" style="align-items: center; margin-bottom: 0.8rem;">
+                <div class="form-group" style="flex: 1;">
+                  <label style="font-size: 0.82rem;">💸 Importe Otros Tributos ($ opcional)</label>
+                  <input type="number" step="0.01" min="0" id="arcaEmisionOtrosTributos" placeholder="0.00" oninput="calcularTotalArcaDesdeTabla()" style="font-size: 0.9rem;">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Descripción / Detalle General del Comprobante</label>
+                <textarea id="arcaEmisionDescripcion" rows="2" placeholder="Ej: Reparación de Smart TV Samsung 55 pulgadas" required style="width: 100%; border: 1.5px solid var(--border); border-radius: 8px; padding: 0.5rem; background: var(--input-bg); color: var(--input-text); font-family: inherit; font-size: 0.88rem;"></textarea>
+              </div>
+
+              <div class="form-row" style="align-items: center; margin-top: 1rem;">
+                <div class="form-group" style="flex: 1; margin: 0;">
+                  <label style="font-weight: 700; color: var(--text-main); font-size: 0.95rem;">Importe Total ($)</label>
+                  <input type="text" id="arcaEmisionImporteTotal" placeholder="0,00" oninput="onInputImporteTotalArca(this)" required style="font-size: 1.2rem; font-weight: 800; color: var(--primary);">
+                </div>
+                <div style="flex: 1; text-align: right;">
+                  <button type="submit" id="btnEmitirFacturaArca" class="btn-success" style="width: 100%; justify-content: center; padding: 0.8rem; font-size: 1rem;">
+                    ⚡ Emitir Comprobante
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- PESTAÑA 2: COMPROBANTES EMITIDOS -->
+        <div id="subtabArcaEmitidos" class="arca-subtab-content" style="display: none;">
+          <div class="card" style="width: 100%; box-sizing: border-box;">
+            <h2 style="font-size: 1.1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+              <span>📜 Comprobantes Emitidos</span>
+              <input type="text" id="arcaSearchInput" oninput="filtrarFacturasArca()" placeholder="🔍 Buscar receptor, doc, CAE..." style="font-size: 0.85rem; padding: 0.4rem 0.6rem; border-radius: 6px; width: 220px; max-width: 100%; border: 1px solid var(--border);">
+            </h2>
+
+            <div class="table-wrapper">
+              <table id="tablaFacturasArca">
+                <thead>
+                  <tr>
+                    <th>Fecha</th>
+                    <th>Comprobante</th>
+                    <th>Receptor</th>
+                    <th>Importe</th>
+                    <th>CAE</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyFacturasArca">
+                  <tr><td colspan="6" style="text-align: center; color: var(--text-muted); padding: 1.5rem;">Cargando comprobantes...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PERSONAL Y AUDITORÍA -->
+      <div id="tabUsuarios" class="tab-content">
+        <div class="header-bar">
+          <h1>👥 Control de Acceso y Gestión de Usuarios</h1>
+          <button class="btn-primary" onclick="abrirModalNuevoUsuario()" style="padding: 0.7rem 1.3rem; font-size: 0.9rem;">➕ Nuevo Usuario</button>
+        </div>
+
+        <!-- SUBTABS DE USUARIOS -->
+        <div class="arca-subtabs-nav" style="margin-bottom: 1.5rem;">
+          <button type="button" class="arca-subtab-btn active" id="btnSubtabUsuariosLista" onclick="cambiarSubtabUsuarios('lista')">
+            👥 Usuarios Registrados
+          </button>
+          <button type="button" class="arca-subtab-btn" id="btnSubtabUsuariosAuditoria" onclick="cambiarSubtabUsuarios('auditoria')" style="display: none;">
+            📋 Log de Auditoría
+          </button>
+        </div>
+
+        <!-- SUBTAB 1: LISTA DE USUARIOS -->
+        <div id="subtabUsuariosLista" class="arca-subtab-content active">
+          <div class="card" style="margin-bottom: 1.5rem;">
+            <h2>👥 Usuarios Registrados en el Sistema</h2>
+            <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">
+              Listado oficial de usuarios, roles de acceso, estado de suspensión y última actividad registrada.
+            </p>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nombre</th>
+                    <th>Email</th>
+                    <th>Rol</th>
+                    <th>Estado</th>
+                    <th>Último Acceso</th>
+                    <th style="text-align: center;">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTableBody">
+                  <tr><td colspan="6" style="text-align: center;">Cargando usuarios...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>📜 Bitácora de Movimientos (Audit Log)</h2>
+            <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">
+              Historial de auditoría en tiempo real sobre acciones operativas y cambios en el sistema.
+            </p>
+            <div class="table-wrapper" style="max-height: 480px; overflow-y: auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Fecha / Hora</th>
+                    <th>Usuario</th>
+                    <th>Acción</th>
+                    <th>Detalle</th>
+                  </tr>
+                </thead>
+                <tbody id="auditLogTableBody">
+                  <tr><td colspan="4" style="text-align: center;">Cargando registros de auditoría...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBTAB 2: LOG DE AUDITORÍA DE ACCIONES CRÍTICAS -->
+        <div id="subtabUsuariosAuditoria" class="arca-subtab-content" style="display: none;">
+          <div class="card">
+            <h2>📋 Log de Auditoría</h2>
+            <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">
+              Historial oficial de auditoría en Firestore (colección "auditoria"). Registra creación, edición y eliminación de órdenes, modificaciones de presupuestos, emisiones de Facturas / Notas de Crédito C y cambios en permisos de usuarios.
+            </p>
+            <div class="table-wrapper" style="max-height: 520px; overflow-y: auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Fecha / Hora</th>
+                    <th>Usuario</th>
+                    <th>Email</th>
+                    <th>Acción</th>
+                    <th>Detalle</th>
+                    <th>Entidad ID</th>
+                  </tr>
+                </thead>
+                <tbody id="auditoriaLogTableBody">
+                  <tr><td colspan="6" style="text-align: center;">Cargando registros de auditoría...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL HISTORIAL COMPLETO DEL CLIENTE -->
+  <div class="modal" id="historialClienteModal">
+    <div class="card historial-modal-card" style="max-width: 920px; width: 95%; max-height: 90vh; overflow-y: auto; padding: 1.5rem; border-radius: 16px; background: var(--modal-bg, var(--card, #ffffff)); border: 1px solid var(--border); box-shadow: 0 20px 40px rgba(0,0,0,0.3); color: var(--text-main);">
+      <div class="historial-modal-header">
+        <h3 id="historialModalTitulo" class="historial-modal-title">👤 Historial de Reparaciones del Cliente</h3>
+        <button type="button" class="btn-cancel" style="padding: 0.35rem 0.75rem; font-size: 1rem;" onclick="cerrarModal('historialClienteModal')">✕</button>
+      </div>
+      <div id="historialModalContent">
+        Cargando historial...
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL INGRESO / EDICIÓN -->
+  <div class="modal" id="formModal">
+    <div class="card" style="max-width: 650px; width: 95%; max-height: 90vh; overflow-y: auto;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem;">
+        <h2 id="formTitle" style="margin: 0;">📥 Registrar Orden de Ingreso</h2>
+        <button class="btn-cancel" style="padding: 0.3rem 0.6rem;" onclick="cerrarModal('formModal')">✕</button>
+      </div>
+
+      <form id="ingresoForm" onsubmit="guardarOrden(event)">
+        <input type="hidden" id="editDocId" value="">
+
+        <div class="form-group" style="background: #e0f2fe; padding: 0.75rem; border-radius: 8px; border: 1.5px solid #0284c7; margin-bottom: 1rem;">
+          <label style="font-weight: 800; color: #0369a1; font-size: 0.88rem; margin-bottom: 0.4rem; display: block;">📍 MODALIDAD / UBICACIÓN DEL EQUIPO *</label>
+          <select id="modalidadUbicacion" onchange="onChangeModalidadUbicacion()" style="font-weight: 700; color: #0f172a; width: 100%; padding: 0.5rem; border-radius: 6px; border: 1px solid #0284c7; background: #ffffff;">
+            <option value="" selected disabled>-- Seleccionar modalidad primero --</option>
+            <option value="En Domicilio - Pendiente de Retiro/Visita">🏠 En Domicilio (Pendiente de Visita / Retiro)</option>
+            <option value="Reparado en Domicilio">🏡 Reparado en Domicilio</option>
+            <option value="Retirado en Domicilio - En Taller">🚐 Retirado en Domicilio (En Taller)</option>
+            <option value="Traído por Cliente - En Taller">🏢 Traído por Cliente a Taller</option>
+          </select>
+          <div id="avisoSeleccionarModalidad" style="margin-top: 0.4rem; font-size: 0.82rem; font-weight: 700; color: #0369a1; display: flex; align-items: center; gap: 4px;">
+            ⚠️ Elegí la modalidad para habilitar la carga de datos
+          </div>
+        </div>
+
+        <div id="contenedorCamposFormulario" style="opacity: 0.45; pointer-events: none; transition: opacity 0.2s ease;">
+        <div class="form-row">
+          <div class="form-group">
+            <label>DNI / CUIT del Titular</label>
+            <input type="text" id="clienteDni" onblur="buscarClientePorDni()" required>
+          </div>
+          <div class="form-group">
+            <label>Cliente / Nombre y Apellido</label>
+            <input type="text" id="clienteNombre" required>
+          </div>
+        </div>
+
+        <div id="historialClienteBox" style="display: none; background: #e0f2fe; padding: 0.6rem; border-radius: 6px; font-size: 0.78rem; color: #0369a1; margin-bottom: 0.8rem;"></div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Calle y Altura *</label>
+            <input type="text" id="clienteDomCalle" placeholder="Ej: Calle 155 N° 1820" required autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label>Piso / Depto (Opcional)</label>
+            <input type="text" id="clientePisoDepto" placeholder="Ej: Piso 1 Dto. B">
+          </div>
+          <div class="form-group">
+            <label>Entrecalles / Referencias</label>
+            <input type="text" id="clienteDomEntre" placeholder="Ej: e/ 69 y 70">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Localidad</label>
+            <input type="text" id="clienteDomLoc" value="La Plata / Los Hornos">
+          </div>
+          <div class="form-group">
+            <label>Teléfono / WhatsApp</label>
+            <input type="text" id="clienteTel" required>
+          </div>
+          <div class="form-group">
+            <label>Email del Cliente (Opcional)</label>
+            <input type="email" id="clienteEmail" placeholder="Ej: cliente@email.com">
+          </div>
+        </div>
+
+        <!-- INDICADOR Y MINI-MAPA DE UBICACIÓN Y CONFIRMACIÓN -->
+        <div id="modalOrdenUbicacionStatusBox" style="margin-bottom: 1rem; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.85rem; background: #fffbeb; border: 1.5px solid #f59e0b; display: flex; flex-direction: column; gap: 8px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+            <span id="modalOrdenUbicacionText" style="font-weight: 700; color: #b45309;">⚠️ Dirección sin confirmar en el mapa</span>
+            <div style="display: flex; gap: 6px;">
+              <button type="button" id="btnModalOrdenBuscarMapa" onclick="buscarDireccionEnMapaModalOrden()" style="background: #3b82f6; color: white; border: none; padding: 5px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">🔍 Buscar en mapa</button>
+              <button type="button" id="btnModalOrdenVerAjustarPin" onclick="toggleMiniMapaModalOrden()" style="background: #059669; color: white; border: none; padding: 5px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">📍 Ver / Ajustar pin</button>
+            </div>
+          </div>
+          <div id="modalOrdenMiniMapaContainer" style="display: none; width: 100%; height: 180px; border-radius: 8px; border: 1px solid #cbd5e1; position: relative; overflow: hidden; margin-top: 4px;">
+            <div id="modalOrdenMiniMap" style="width: 100%; height: 100%;"></div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Clase de Equipo</label>
+            <input type="text" id="equipoClase" placeholder="Ej: Smart TV, Lavarropas" required>
+          </div>
+          <div class="form-group">
+            <label>Marca</label>
+            <input type="text" id="equipoMarca" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Modelo</label>
+            <input type="text" id="equipoModelo" required>
+          </div>
+          <div class="form-group">
+            <label>N° Serie</label>
+            <input type="text" id="equipoSerie">
+          </div>
+        </div>
+
+        <label class="checkbox-container">
+          <input type="checkbox" id="chkEsSeguro" onchange="toggleBoxSeguro()">
+          📋 ¿Corresponde a Compañía de Seguros?
+        </label>
+
+        <div class="insurance-box" id="insuranceBox">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Compañía de Seguros</label>
+              <select id="numCompaniaSeguro">
+                <option value="">-- Seleccionar Compañía --</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>N° Siniestro / Póliza</label>
+              <input type="text" id="numPoliza">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Falla Declarada por el Cliente</label>
+          <textarea id="fallaDeclarada" rows="2" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Accesorios Dejados en Recepción</label>
+          <input type="text" id="accesorios" placeholder="Control remoto, cable, fuente...">
+        </div>
+
+        <div class="form-group">
+          <label>📷 Fotos de Evidencia (Marcas, Rayones o Placa)</label>
+          <input type="file" id="fotoEvidencia" accept="image/*" multiple onchange="procesarFotosSeleccionadas(event)">
+          <div class="photo-gallery" id="galeriaFotosPreview" style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px;"></div>
+        </div>
+
+        <div style="background: #f8fafc; border: 1px solid var(--border); padding: 0.6rem; border-radius: 6px; margin-bottom: 1rem; font-size: 0.8rem; color: #64748b;">
+          ℹ️ <strong>Nota:</strong> El equipo ingresa en estado <strong>Pendiente a Cotizar</strong>.
+        </div>
+
+        <div style="display: flex; gap: 8px;">
+          <button type="submit" id="btnSubmit" class="btn-primary" style="flex: 1; justify-content: center;">
+            📝 Guardar Orden
+          </button>
+          <button type="button" id="btnDeleteModal" class="btn-secondary" style="background: #ef4444; color: white; display: none;" onclick="eliminarOrdenDesdeModal()">
+            🗑️ Enviar a Papelera
+          </button>
+          <button type="button" class="btn-cancel" onclick="cerrarModal('formModal')">Cancelar</button>
+        </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- RESOLUCIÓN CLIENTE -->
+  <div class="modal" id="resolucionModal">
+    <div class="card" style="max-width: 520px; width: 90%;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem;">
+        <h3 style="margin: 0;">📞 Respuesta del Cliente al Presupuesto</h3>
+        <button class="btn-cancel" style="padding: 0.3rem 0.6rem;" onclick="cerrarModal('resolucionModal')">✕</button>
+      </div>
+      <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;" id="resulOrdenTexto">Orden N° -</p>
+
+      <div class="form-group">
+        <label>¿Cuál fue la respuesta confirmada por el titular / seguro?</label>
+        <select id="resulSelectRespuesta" style="font-weight: 700;" onchange="toggleDestinoRechazo()">
+          <option value="APROBADA">🟢 PRESUPUESTO APROBADO (Pasa a taller para reparar)</option>
+          <option value="RECHAZADA">🔴 RECHAZADO / SIN COBERTURA</option>
+          <option value="INDEMNIZACION">💥 INDEMNIZACIÓN / DESTRUCCIÓN</option>
+        </select>
+      </div>
+
+      <div class="form-group" id="boxDestinoRechazo" style="display: none; background: #f8fafc; padding: 0.8rem; border-radius: 8px; border: 1.5px solid #cbd5e1; margin-bottom: 1rem;">
+        <label style="font-weight: 700; color: #334155; display: block; margin-bottom: 0.4rem;">📦 Destino del Equipo (Control de Inventario):</label>
+        <select id="resulDestinoEquipo" style="font-weight: 600; width: 100%; padding: 0.4rem; border-radius: 6px; border: 1px solid #94a3b8;">
+          <option value="Se devuelve al asegurado">📤 Se devuelve al asegurado</option>
+          <option value="Queda en taller (Baja/Rescate)">🏭 Queda en taller (Baja/Rescate)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Observación de la Comunicación</label>
+        <textarea id="resulObservacion" rows="2" placeholder="Ej: Aprobó telefónicamente..."></textarea>
+      </div>
+
+      <div style="display: flex; gap: 8px; margin-top: 1rem;">
+        <button type="button" class="btn-primary" onclick="confirmarResolucionPresupuesto()" style="flex: 1; justify-content: center;">
+          💾 Confirmar Respuesta
+        </button>
+        <button type="button" class="btn-cancel" onclick="cerrarModal('resolucionModal')">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENTREGA Y COBRO -->
+  <div class="modal" id="entregaCobroModal">
+    <div class="card" style="max-width: 550px; width: 90%;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem;">
+        <h3 style="margin: 0;">🤝 Entrega del Equipo y Cobro</h3>
+        <button class="btn-cancel" style="padding: 0.3rem 0.6rem;" onclick="cerrarModal('entregaCobroModal')">✕</button>
+      </div>
+      <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;" id="entregaOrdenTexto">Orden N° -</p>
+
+      <div id="entregaSeguroBadge" style="display: none; background: #fffbe6; border: 1.5px solid #ffe58f; padding: 0.8rem; border-radius: 8px; font-size: 0.85rem; color: #d48806; margin-bottom: 1rem;">
+      </div>
+
+      <div class="form-group">
+        <label>Monto Total Presupuestado / Cobro ($)</label>
+        <input type="text" id="entregaMontoInput" oninput="formatearInputMoneda(this)" style="font-weight: 800; font-size: 1.1rem; color: var(--primary);">
+      </div>
+
+      <!-- SECCION PARTICULARES -->
+      <div id="entregaBoxParticular">
+        <div class="form-group">
+          <label>Medio de Pago Utilizado</label>
+          <select id="entregaMetodoPago" style="font-weight: 700;">
+            <option value="Efectivo">💵 Efectivo</option>
+            <option value="Mercado Pago">📱 Mercado Pago / QR</option>
+            <option value="Débito">💳 Tarjeta de Débito</option>
+            <option value="Crédito">💳 Tarjeta de Crédito</option>
+            <option value="Transferencia">🏦 Transferencia Bancaria</option>
+            <option value="Sin Cargo">🛡️ Sin Cargo / Garantía</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- SECCION COMPAÑÍA DE SEGUROS -->
+      <div id="entregaBoxSeguro" style="display: none;">
+        <div class="form-group">
+          <label>N° de Factura Emitida *</label>
+          <input type="text" id="entregaFacturaNumero" placeholder="Ej: 00002-00000006" oninput="alCambiarFacturaNumeroEntrega()" onchange="alCambiarFacturaNumeroEntrega()" style="font-weight: 700; text-transform: uppercase;">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Fecha de Envío de Factura</label>
+            <input type="date" id="entregaFechaEnvio" onchange="calcularVencimientoFactura()" oninput="calcularVencimientoFactura()">
+          </div>
+          <div class="form-group">
+            <label>Vencimiento Estimado (10 días)</label>
+            <input type="date" id="entregaFechaVencimiento" readonly style="background: #f1f5f9; cursor: not-allowed; font-weight: 700;">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-top: 0.8rem;">
+        <label>Persona que Retira el Equipo</label>
+        <input type="text" id="entregaRetiraNombre" placeholder="Nombre de quien retira..." required>
+      </div>
+
+      <div class="form-group" id="bloqueChkEntregarSinFacturaArca" style="margin-top: 0.8rem; background: #fffbe6; padding: 0.65rem 0.8rem; border-radius: 6px; border: 1px solid #ffe58f; transition: all 0.2s ease;">
+        <label id="labelChkEntregarSinFacturaArca" style="display: flex; align-items: center; gap: 8px; font-weight: 700; color: #b45309; cursor: pointer; margin: 0;">
+          <input type="checkbox" id="chkEntregarSinFacturaArca" style="width: 18px; height: 18px; cursor: pointer;">
+          <span>⚡ Entregar ahora (Facturar ARCA después)</span>
+        </label>
+        <p id="descChkEntregarSinFacturaArca" style="font-size: 0.75rem; color: #78350f; margin: 4px 0 0 26px;">
+          Cierra la entrega física, guarda la fecha real para el conteo de garantía y pasa el estado a Entregada (pendienteFacturaArca: true).
+        </p>
+        <div id="avisoFacturaRegistradaEntrega" style="display: none; font-size: 0.8rem; font-weight: 700; color: #15803d; align-items: center; gap: 6px;">
+          ✓ Factura ya registrada — no quedará pendiente de facturar en ARCA.
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 8px; margin-top: 1.2rem;">
+        <button type="button" id="btnConfirmarEntregaCobro" class="btn-success" onclick="confirmarEntregaYCobro()" style="flex: 1; justify-content: center; padding: 0.75rem; font-size: 0.9rem;">
+          🤝 Registrar Salida, Cobro y Abrir Acta
+        </button>
+        <button type="button" class="btn-cancel" onclick="cerrarModal('entregaCobroModal')">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL REGISTRAR PAGO ACREDITADO SEGURO -->
+  <div class="modal" id="modalRegistrarPagoSeguro">
+    <div class="card" style="max-width: 500px; width: 90%; border-top: 4px solid #16a34a;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem;">
+        <h3 style="color: #16a34a; margin: 0;">💳 Registrar Pago Acreditado (Aseguradora)</h3>
+        <button class="btn-cancel" style="padding: 0.3rem 0.6rem;" onclick="cerrarModal('modalRegistrarPagoSeguro')">✕</button>
+      </div>
+      <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;" id="pagoSeguroInfo">Orden N° -</p>
+
+      <div class="form-group">
+        <label>Fecha de Acreditación / Transferencia</label>
+        <input type="date" id="pagoSeguroFecha">
+      </div>
+      <div class="form-group">
+        <label>Monto Acreditado ($)</label>
+        <input type="text" id="pagoSeguroMonto" oninput="formatearInputMoneda(this)" style="font-weight: 800; font-size: 1.1rem; color: var(--primary);">
+      </div>
+      <div class="form-group">
+        <label>Método / Medio de Pago</label>
+        <select id="pagoSeguroMetodo" style="font-weight: 700;">
+          <option value="Transferencia Bancaria">🏦 Transferencia Bancaria</option>
+          <option value="Cheque">📜 Cheque</option>
+          <option value="Depósito">💵 Depósito Bancario</option>
+          <option value="Otro">💳 Otro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Referencia / Comprobante / N° Transacción (Opcional)</label>
+        <input type="text" id="pagoSeguroRef" placeholder="Ej: Transf #987654">
+      </div>
+
+      <div style="display: flex; gap: 8px; margin-top: 1.2rem;">
+        <button type="button" id="btnConfirmarPagoSeguro" class="btn-success" onclick="confirmarPagoAcreditadoSeguro()" style="flex: 1; justify-content: center; padding: 0.75rem; font-size: 0.9rem;">
+          ✅ Registrar Acreditación
+        </button>
+        <button type="button" class="btn-cancel" onclick="cerrarModal('modalRegistrarPagoSeguro')">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL FACTURAR SEGURO -->
+  <div class="modal" id="modalFacturarSeguro">
+    <div class="card" style="max-width: 500px; width: 90%; border-top: 4px solid #0284c7;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem;">
+        <h3 style="color: #0284c7; margin: 0;">📝 Emitir Factura a Compañía de Seguros</h3>
+        <button class="btn-cancel" style="padding: 0.3rem 0.6rem;" onclick="cerrarModal('modalFacturarSeguro')">✕</button>
+      </div>
+      <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;" id="facturaSeguroInfo">Orden N° -</p>
+
+      <div class="form-group">
+        <label>N° de Factura Emitida *</label>
+        <input type="text" id="facturaSeguroNumero" placeholder="Ej: FACT-000456" style="font-weight: 700; text-transform: uppercase;" required>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Fecha de Envío de Factura</label>
+          <input type="date" id="facturaSeguroFechaEnvio" onchange="calcularVencimientoFacturaModal()">
+        </div>
+        <div class="form-group">
+          <label>Vencimiento Estimado (10 días)</label>
+          <input type="date" id="facturaSeguroFechaVencimiento" readonly style="background: #f1f5f9; cursor: not-allowed; font-weight: 700;">
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 8px; margin-top: 1.2rem;">
+        <button type="button" id="btnConfirmarFacturaSeguro" class="btn-primary" onclick="confirmarFacturaSeguroModal()" style="flex: 1; justify-content: center; padding: 0.75rem;">
+          💾 Registrar Factura
+        </button>
+        <button type="button" class="btn-cancel" onclick="cerrarModal('modalFacturarSeguro')">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN FORZAR ESTADO -->
+  <div class="modal" id="adminEstadoModal">
+    <div class="card" style="max-width: 500px; width: 90%; border-top: 4px solid #ef4444;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem;">
+        <h3 style="color: #ef4444; margin: 0;">⚠️ Corrección Manual de Estado (Exclusivo Admin)</h3>
+        <button class="btn-cancel" style="padding: 0.3rem 0.6rem;" onclick="cerrarModal('adminEstadoModal')">✕</button>
+      </div>
+      <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;" id="adminEstadoOrdenInfo">Orden N° -</p>
+
+      <div class="form-group">
+        <label>Seleccionar nuevo estado:</label>
+        <select id="adminEstadoSelect" style="font-weight: 700;">
+          <option value="Pend. Cotización">Pend. Cotización</option>
+          <option value="Pend. Aprobación">Pend. Aprobación</option>
+          <option value="Aprobada">Aprobada</option>
+          <option value="Reparación en Curso">Reparación en Curso</option>
+          <option value="Pend. Entrega">Pend. Entrega</option>
+          <option value="Entregado">Entregado</option>
+          <option value="Rechazada / Sin Reparación">Rechazada / Sin Reparación</option>
+          <option value="Ingreso por Garantía">Ingreso por Garantía</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Motivo justificado (Quedará auditado):</label>
+        <input type="text" id="adminEstadoMotivo" placeholder="Ej: Error involuntario en la carga..." required>
+      </div>
+
+      <div style="display: flex; gap: 8px; margin-top: 1rem;">
+        <button type="button" class="btn-danger" onclick="confirmarCambioAdminEstado()" style="flex: 1; justify-content: center;">
+          ⚠️ Forzar Modificación
+        </button>
+        <button type="button" class="btn-cancel" onclick="cerrarModal('adminEstadoModal')">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REMITO INGRESO -->
+  <div class="modal" id="remitoIngresoModal">
+    <div class="remito-paper" id="printableIngreso">
+      <!-- BARRA SUPERIOR VISIBLE DE ADVERTENCIA / VERIFICACIÓN ANTES DE FIRMAR -->
+      <div class="modal-top-banner modal-top-banner-ingreso">
+        <div class="doc-type" id="ingDocTypeBanner">📥 REMITO DE INGRESO / RETIRO</div>
+        <div class="banner-info">
+          <span>👤 CLIENTE: <strong id="ingBannerCliente">-</strong></span>
+          <span>🛠️ EQUIPO: <strong id="ingBannerEquipo">-</strong></span>
+        </div>
+      </div>
+
+      <div class="remito-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--dark); padding-bottom: 0.5rem; margin-bottom: 0.6rem;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <img src="favicon.png" alt="Logo" style="height: 38px;">
+          <div>
+            <h2 style="color: var(--dark); font-size: 1.1rem; margin: 0;" class="lblRemitoTallerNombre">EZEQUIEL SERVICE</h2>
+            <p style="font-size: 0.75rem; color: #475569; margin: 0;" class="lblRemitoTallerContacto" id="ingHeaderSub">COMPROBANTE OFICIAL DE INGRESO</p>
+          </div>
+        </div>
+        <div style="text-align: right;">
+          <h3 style="color: var(--primary); font-size: 1rem; margin: 0;" id="ingRepNum">REPARACION Nº: -</h3>
+          <p style="font-size: 0.78rem; margin: 0;"><strong>Fecha:</strong> <span id="ingFecha">-</span></p>
+        </div>
+      </div>
+
+      <div class="section-title">DATOS DEL TITULAR</div>
+      <div class="info-grid">
+        <p><strong>Nombre y Apellido:</strong> <span id="ingNombre">-</span></p>
+        <p><strong>DNI / CUIT:</strong> <span id="ingDni">-</span></p>
+        <p><strong>Domicilio:</strong> <span id="ingDomicilio">-</span></p>
+        <p><strong>Teléfono:</strong> <span id="ingTel">-</span></p>
+        <p><strong>Email:</strong> <span id="ingEmail">-</span></p>
+      </div>
+
+      <div class="section-title">DATOS DEL APARATO Y FALLA DECLARADA</div>
+      <div class="info-grid">
+        <p><strong>Equipo:</strong> <span id="ingClase">-</span></p>
+        <p><strong>Marca/Modelo:</strong> <span id="ingMarcaModelo">-</span></p>
+        <p><strong>N° Serie:</strong> <span id="ingSerie">-</span></p>
+        <p><strong>Accesorios:</strong> <span id="ingAccesorios">-</span></p>
+      </div>
+      <p style="font-size: 0.78rem; margin-top: 0.3rem;"><strong>Defecto Notificado:</strong> <span id="ingFalla">-</span></p>
+
+      <div id="remitoIngresoFotosWrap" style="display: none; margin-top: 0.4rem;">
+        <p style="font-size: 0.72rem; font-weight: 800; color: #475569;">Evidencia fotográfica:</p>
+        <div id="remitoIngresoFotos" style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px;"></div>
+      </div>
+
+      <div class="legal-clause" id="lblClausulaIngresoPrint">
+        <strong>⚠️ CLÁUSULA DE CONFORMIDAD Y PRESUNCIÓN DE ABANDONO:</strong><br>
+        El cliente entrega el equipo para diagnóstico. Una vez comunicado el presupuesto, dispone de un plazo máximo e improrrogable de 90 DÍAS CORRIDOS para aprobar o retirar.
+      </div>
+
+      <div class="signature-container">
+        <p style="font-weight: 700; font-size: 0.75rem; margin-bottom: 0.4rem;">Firma Aceptación de Condiciones de Ingreso:</p>
+        <div class="firma-box-preview" id="firmaBoxContainer">
+          <span id="txtSinFirma" style="color: #94a3b8; font-size: 0.8rem; font-style: italic;">Sin firma registrada</span>
+          <img id="imgFirmaStamp" style="display: none;">
+        </div>
+        <div style="margin-top: 0.6rem; display: flex; gap: 6px; justify-content: center;">
+          <button type="button" onclick="abrirPizarraFirma('INGRESO')" class="btn-primary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">✍️ FIRMAR A PANTALLA COMPLETA</button>
+          <button type="button" onclick="limpiarFirmaRemito('INGRESO')" style="font-size: 0.75rem; padding: 0.4rem 0.6rem; cursor: pointer; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px;">🧹 Borrar</button>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 10px; margin-top: 0.8rem;">
+        <button class="btn-primary" onclick="abrirComprobanteImprimir('INGRESO')" style="flex: 1; justify-content: center;">🖨️ Imprimir PDF</button>
+        <button class="btn-success" onclick="enviarRemitoDigitalWhatsApp('INGRESO')" style="flex: 1; justify-content: center;">📲 Enviar por WhatsApp</button>
+        <button onclick="cerrarModal('remitoIngresoModal')" class="btn-cancel">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REMITO SALIDA -->
+  <div class="modal" id="remitoSalidaModal">
+    <div class="remito-paper" id="printableSalida">
+      <!-- BARRA SUPERIOR VISIBLE DE ADVERTENCIA / VERIFICACIÓN ANTES DE FIRMAR -->
+      <div class="modal-top-banner modal-top-banner-salida">
+        <div class="doc-type">📤 ACTA DE SALIDA / ENTREGA</div>
+        <div class="banner-info">
+          <span>👤 CLIENTE: <strong id="salidaBannerCliente">-</strong></span>
+          <span>🛠️ EQUIPO: <strong id="salidaBannerEquipo">-</strong></span>
+        </div>
+      </div>
+
+      <div class="remito-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--dark); padding-bottom: 0.5rem; margin-bottom: 0.6rem;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <img src="favicon.png" alt="Logo" style="height: 38px;">
+          <div>
+            <h2 style="color: var(--dark); font-size: 1.1rem; margin: 0;" class="lblRemitoTallerNombre">EZEQUIEL SERVICE</h2>
+            <p style="font-size: 0.75rem; color: #475569; margin: 0;" class="lblRemitoTallerContacto">COMPROBANTE OFICIAL DE SALIDA</p>
+          </div>
+        </div>
+        <div style="text-align: right;">
+          <h3 style="color: var(--primary); font-size: 1rem; margin: 0;" id="salidaRepNum">REPARACION Nº: -</h3>
+          <p style="font-size: 0.78rem; margin: 0;"><strong>Fecha Salida:</strong> <span id="salidaFecha">-</span></p>
+        </div>
+      </div>
+
+      <div class="section-title">TITULAR QUE RETIRA</div>
+      <div class="info-grid">
+        <p><strong>Titular:</strong> <span id="salidaNombre">-</span></p>
+        <p><strong>DNI / CUIT:</strong> <span id="salidaDni">-</span></p>
+      </div>
+
+      <div id="salidaSeccionTrabajoCobro">
+        <div class="section-title">DETALLE DEL TRABAJO Y COBRO</div>
+        <p style="font-size: 0.80rem; margin-bottom: 0.4rem;" id="salidaDetalle">-</p>
+        <div style="display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 0.5rem; border-radius: 6px;">
+          <span style="font-weight: 800; font-size: 0.85rem;">TOTAL COBRADO:</span>
+          <span style="font-weight: 800; font-size: 1rem; color: var(--primary);" id="salidaTotal">$ 0</span>
+        </div>
+      </div>
+      <div id="salidaSeccionSeguro" style="display: none; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; padding: 0.75rem; border-radius: 6px; font-size: 0.82rem; margin-top: 0.6rem; line-height: 1.5;">
+        <div style="font-weight: 800; font-size: 0.88rem; text-align: center; margin-bottom: 0.4rem; border-bottom: 1px solid #bfdbfe; padding-bottom: 0.3rem; color: #1e40af;">
+          📋 ACTA DE ENTREGA Y COBERTURA (COMPAÑÍA DE SEGUROS)
+        </div>
+        <div id="salidaSeguroDetalleHomologado"></div>
+      </div>
+
+      <div id="salidaBoxCondicional" style="margin-top: 0.8rem; padding: 0.6rem; border-radius: 6px; font-size: 0.72rem; line-height: 1.35;"></div>
+
+      <div class="signature-container">
+        <p style="font-weight: 700; font-size: 0.75rem; margin-bottom: 0.4rem;" id="salidaTituloFirma">Firma Conformidad de Retiro del Cliente:</p>
+        <div class="firma-box-preview" id="firmaSalidaBoxContainer">
+          <span id="txtSinFirmaSalida" style="color: #94a3b8; font-size: 0.8rem; font-style: italic;">Sin firma registrada</span>
+          <img id="imgFirmaSalidaStamp" style="display: none;">
+        </div>
+        <p style="font-size: 0.72rem; color: #475569; margin-top: 0.4rem; text-align: center;" id="salidaAclaracionFirma"></p>
+        <div style="margin-top: 0.6rem; display: flex; gap: 6px; justify-content: center;">
+          <button type="button" onclick="abrirPizarraFirma('SALIDA')" class="btn-primary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">✍️ FIRMAR ENTREGA</button>
+          <button type="button" onclick="limpiarFirmaRemito('SALIDA')" style="font-size: 0.75rem; padding: 0.4rem 0.6rem; cursor: pointer; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px;">🧹 Borrar</button>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 10px; margin-top: 1rem;">
+        <button class="btn-primary" onclick="abrirComprobanteImprimir('SALIDA')" style="flex: 1; justify-content: center;">🖨️ Imprimir PDF</button>
+        <button class="btn-success" onclick="enviarRemitoDigitalWhatsApp('SALIDA')" style="flex: 1; justify-content: center;">📲 Enviar por WhatsApp</button>
+        <button onclick="cerrarModal('remitoSalidaModal')" class="btn-cancel">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANTALLA COMPLETA FIRMA -->
+  <div id="modalFirmaPantallaCompleta">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem;">
+      <h3 style="font-size: 1rem; color: var(--dark); margin: 0;">✍️ FIRMA DIGITAL</h3>
+      <span style="font-size: 0.8rem; color: #64748b;">Dibuje con el dedo o mouse</span>
+    </div>
+    <canvas id="fullscreenCanvas"></canvas>
+    <div style="display: flex; gap: 8px; margin-top: 0.8rem;">
+      <button type="button" onclick="confirmarFirmaPantallaCompleta()" class="btn-primary" style="flex: 1; justify-content: center;">✅ ACEPTAR Y ESTAMPAR FIRMA</button>
+      <button type="button" onclick="limpiarCanvasFullscreen()" class="btn-cancel">🧹 Limpiar</button>
+      <button type="button" onclick="cerrarPizarraFirma()" class="btn-cancel" style="background: #ef4444;">✕ Cancelar</button>
+    </div>
+  </div>
+
+  <!-- IMPORTADOR DE SINIESTROS -->
+  <div class="modal" id="importadorModal">
+    <div class="card" style="max-width: 620px; width: 90%;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem;">
+        <h3 style="margin: 0;">⚡ Importador de Siniestros (Claims / FedPat)</h3>
+        <button class="btn-cancel" style="padding: 0.3rem 0.6rem;" onclick="cerrarModal('importadorModal')">✕</button>
+      </div>
+      <div class="form-group">
+        <label>Texto de la Notificación</label>
+        <textarea id="importRawText" rows="7" placeholder="Pegá el mail de siniestro aquí..."></textarea>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <button class="btn-primary" onclick="procesarTextoImportado()" style="flex: 1; justify-content: center;">⚡ Procesar e Importar</button>
+        <button class="btn-cancel" onclick="cerrarModal('importadorModal')">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ETIQUETA QR -->
+  <div class="modal" id="tagModal">
+    <div class="tag-paper" id="printableTag">
+      <h3 style="font-size: 1.1rem; color: var(--primary); margin-bottom: 0.2rem;">EZEQUIEL SERVICE</h3>
+      <p style="font-size: 0.75rem; font-weight: 800;" id="tagNum">ORDEN N°: -</p>
+      <p style="font-size: 0.8rem; font-weight: 700; margin-top: 0.4rem;" id="tagCliente">-</p>
+      <p style="font-size: 0.75rem; color: #475569;" id="tagEquipo">-</p>
+      <div id="qrcodeBox" style="display: flex; justify-content: center; margin: 0.6rem 0;"></div>
+      <div style="display: flex; gap: 8px; margin-top: 0.8rem;">
+        <button class="btn-primary" onclick="imprimirElementoDirecto('printableTag')" style="flex: 1; justify-content: center;">🖨️ Imprimir</button>
+        <button onclick="cerrarModal('tagModal')" class="btn-cancel">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFORME DE ASEGURADORA -->
+  <div class="modal" id="informeModal">
+    <div class="remito-paper" id="printableInforme">
+      <div class="remito-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--dark); padding-bottom: 0.5rem; margin-bottom: 0.6rem;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <img src="favicon.png" alt="Logo" style="height: 38px;">
+          <div>
+            <h2 style="color: var(--dark); font-size: 1.1rem; margin: 0;" class="lblRemitoTallerNombre">EZEQUIEL SERVICE</h2>
+            <p style="font-size: 0.75rem; color: #475569; margin: 0;" class="lblRemitoTallerContacto">Servicio Técnico Especializado</p>
+          </div>
+        </div>
+        <div style="text-align: right;">
+          <h3 style="color: var(--primary); font-size: 1rem; margin: 0;" id="infRepNum">INFORME TÉCNICO OFICIAL</h3>
+          <p style="font-size: 0.78rem; margin: 0;"><strong>Fecha:</strong> <span id="infFecha">-</span></p>
+        </div>
+      </div>
+
+      <div class="section-title">COMPAÑÍA DE SEGUROS / SINIESTRO</div>
+      <div class="info-grid">
+        <p><strong>Aseguradora:</strong> <span id="infAseguradora">-</span></p>
+        <p><strong>Póliza / Siniestro:</strong> <span id="infSiniestro">-</span></p>
+      </div>
+
+      <div class="section-title">DATOS DEL TITULAR Y EQUIPO</div>
+      <div class="info-grid">
+        <p><strong>Titular:</strong> <span id="infTitular">-</span></p>
+        <p><strong>Equipo:</strong> <span id="infEquipo">-</span></p>
+        <p><strong>Marca / Modelo:</strong> <span id="infMarcaModelo">-</span></p>
+        <p><strong>N° Serie:</strong> <span id="infSerie">-</span></p>
+      </div>
+
+      <div class="section-title">CAUSA CONSTATADA DEL DAÑO</div>
+      <p style="font-size: 0.80rem;" id="infCausa">-</p>
+
+      <div class="section-title">DICTAMEN TÉCNICO</div>
+      <p style="font-size: 0.80rem; font-weight: 800; color: var(--primary);" id="infDictamen">-</p>
+
+      <div class="section-title">DETALLE TÉCNICO</div>
+      <p style="font-size: 0.80rem;" id="infDetalle">-</p>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.8rem; background: #f8fafc; padding: 0.6rem; border-radius: 6px;">
+        <span style="font-weight: 800; font-size: 0.85rem;" id="infMontoLabel">PRESUPUESTO TOTAL REPARACIÓN:</span>
+        <span style="font-weight: 800; font-size: 1rem; color: var(--primary);" id="infMonto">$ -</span>
+      </div>
+
+      <div class="legal-clause" id="infLegalClausula" style="margin-top: 0.8rem;"></div>
+
+      <div style="margin-top: 1rem; text-align: right; border-top: 1px solid var(--border); padding-top: 0.6rem;">
+        <p style="font-weight: 800; font-size: 0.85rem;">Ezequiel Service - Firma y Sello Técnico</p>
+      </div>
+
+      <div style="display: flex; gap: 10px; margin-top: 1rem;">
+        <button class="btn-primary" onclick="imprimirInformePDF()" style="flex: 1; justify-content: center;">🖨️ Imprimir Informe PDF</button>
+        <button onclick="cerrarModal('informeModal')" class="btn-cancel">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- MODAL EDITAR PERFIL DE USUARIO -->
+  <div class="modal" id="perfilUsuarioModal">
+    <div class="modal-content" style="background: var(--modal-bg, #ffffff); color: var(--text-main, #0f172a); border-radius: 16px; padding: 24px; max-width: 440px; width: 92%; box-shadow: 0 20px 40px rgba(0,0,0,0.3); border: 1px solid var(--border); box-sizing: border-box;">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--border); padding-bottom: 0.8rem; margin-bottom: 1.2rem;">
+        <h3 style="margin: 0; color: var(--text-main, #0f172a); font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 8px;">👤 Mi Perfil de Usuario</h3>
+        <button type="button" class="btn-cancel" style="padding: 0.3rem 0.6rem; border-radius: 6px;" onclick="cerrarModal('perfilUsuarioModal')">✕</button>
+      </div>
+
+      <form id="perfilUsuarioForm" onsubmit="guardarPerfilUsuario(event)">
+        <!-- AVATAR CIRCULAR GRANDE (80x80px) + CAMBIAR FOTO -->
+        <div style="display: flex; flex-direction: column; align-items: center; margin-bottom: 1.2rem;">
+          <div style="position: relative; width: 80px; height: 80px; border-radius: 50%; overflow: hidden; background: var(--primary); display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; font-weight: 800; box-shadow: 0 4px 12px rgba(0,0,0,0.15); border: 3px solid var(--border);" id="modalAvatarPreviewContainer">
+            <span id="modalAvatarText">U</span>
+            <img id="modalAvatarImg" src="" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover; display: none;">
+          </div>
+          <button type="button" onclick="document.getElementById('inputFotoPerfilFile').click()" style="background: none; border: none; color: var(--primary); font-size: 0.85rem; font-weight: 700; cursor: pointer; margin-top: 0.6rem; text-decoration: underline;">
+            📷 Cambiar foto
+          </button>
+          <input type="file" id="inputFotoPerfilFile" accept="image/*" style="display: none;" onchange="procesarFotoPerfilSeleccionada(event)">
+          <canvas id="canvasFotoPerfilResize" width="200" height="200" style="display: none;"></canvas>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 0.9rem;">
+          <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted, #64748b);">Correo Electrónico</label>
+          <input type="email" id="perfilEmail" readonly style="background: var(--input-bg, #f1f5f9); cursor: not-allowed; color: var(--text-muted, #64748b); width: 100%; padding: 0.7rem; border-radius: 8px; border: 1px solid var(--border);">
+        </div>
+        <div class="form-group" style="margin-bottom: 0.9rem;">
+          <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted, #64748b);">Rol Asignado</label>
+          <input type="text" id="perfilRol" readonly style="background: var(--input-bg, #f1f5f9); cursor: not-allowed; color: var(--text-muted, #64748b); width: 100%; padding: 0.7rem; border-radius: 8px; border: 1px solid var(--border);">
+        </div>
+        <div class="form-group" style="margin-bottom: 0.9rem;">
+          <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-main);">Nombre Visible</label>
+          <input type="text" id="perfilNombre" placeholder="Tu nombre completo o alias" required style="width: 100%; padding: 0.7rem; border-radius: 8px; border: 1.5px solid var(--border); background: var(--input-bg); color: var(--input-text);">
+        </div>
+        <div class="form-group" style="margin-top: 0.5rem; border-top: 1px dashed var(--border); padding-top: 0.8rem; margin-bottom: 1.2rem;">
+          <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-main);">Nueva Contraseña (Opcional)</label>
+          <input type="password" id="perfilNuevaClave" placeholder="Dejar en blanco si no deseas cambiarla" style="width: 100%; padding: 0.7rem; border-radius: 8px; border: 1.5px solid var(--border); background: var(--input-bg); color: var(--input-text);">
+          <small style="color: var(--text-muted, #64748b); font-size: 0.72rem; margin-top: 2px; display: block;">Mínimo 6 caracteres.</small>
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <button type="submit" class="btn-primary" id="btnGuardarPerfil" style="flex: 1; justify-content: center; padding: 0.75rem;">
+            💾 Guardar Cambios
+          </button>
+          <button type="button" class="btn-cancel" onclick="cerrarModal('perfilUsuarioModal')" style="padding: 0.75rem 1.2rem;">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL LIGHTBOX FULLSCREEN PARA AMPLIAR FOTOS -->
+  <div class="lightbox-modal" id="lightboxModal" onclick="if(event.target === this) cerrarLightbox();">
+    <div class="lightbox-info" id="lightboxCounter">Foto 1 de 1</div>
+    
+    <div class="lightbox-toolbar">
+      <button type="button" class="lightbox-btn" onclick="lightboxZoomIn()" title="Acercar (Zoom +)">🔍+ <span id="lightboxZoomVal">100%</span></button>
+      <button type="button" class="lightbox-btn" onclick="lightboxZoomOut()" title="Alejar (Zoom -)">🔍-</button>
+      <button type="button" class="lightbox-btn" onclick="lightboxResetZoom()" title="Restablecer escala">🔄 Reset</button>
+      <button type="button" class="lightbox-btn lightbox-btn-success" onclick="descargarFotoLightbox()" title="Descargar imagen">📥 Descargar</button>
+      <button type="button" class="lightbox-btn lightbox-btn-danger" onclick="cerrarLightbox()" title="Cerrar ventana">✕ Cerrar</button>
+    </div>
+
+    <button type="button" class="lightbox-nav-btn lightbox-prev" id="lightboxPrevBtn" onclick="lightboxNavegar(-1)" title="Foto anterior">❮</button>
+    <button type="button" class="lightbox-nav-btn lightbox-next" id="lightboxNextBtn" onclick="lightboxNavegar(1)" title="Foto siguiente">❯</button>
+
+    <div class="lightbox-stage">
+      <img id="lightboxImg" src="" alt="Foto Evidencia Ampliada">
+    </div>
+  </div>
+
+  <!-- MODAL EVALUAR GARANTÍA -->
+  <div class="modal" id="modalEvaluarGarantia" tabindex="-1" style="display: none; align-items: center; justify-content: center; background: rgba(15, 23, 42, 0.7); position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 10000;">
+    <div class="modal-dialog" style="max-width: 540px; width: 92%; margin: auto;">
+      <div class="modal-content" style="border-radius: 16px; overflow: hidden; border: none; background: #ffffff;">
+        <div class="modal-header" style="background: linear-gradient(135deg, #7e22ce, #9333ea); color: white; padding: 1.1rem 1.4rem; display: flex; justify-content: space-between; align-items: center;">
+          <h5 class="modal-title" style="font-weight: 900; font-size: 1.1rem; display: flex; align-items: center; gap: 8px; margin: 0; color: #ffffff;">
+            🛡️ Evaluación de Garantía
+          </h5>
+          <button type="button" class="close" onclick="cerrarModalEvaluarGarantia()" style="color: white; opacity: 0.9; font-size: 1.4rem; background: none; border: none; cursor: pointer;">✕</button>
+        </div>
+        <div class="modal-body" style="padding: 1.25rem; background: #f8fafc; max-height: 80vh; overflow-y: auto;">
+          <input type="hidden" id="evalGarantiaOrdenId" value="">
+          
+          <div id="evalGarantiaOrdenInfo" style="background: #ffffff; padding: 0.85rem; border-radius: 10px; border: 1px solid #e2e8f0; margin-bottom: 1rem; font-size: 0.88rem; color: #334155;"></div>
+
+          <div style="display: flex; gap: 10px; margin-bottom: 1rem;">
+            <button type="button" id="btnTabGarantiaCorresponde" onclick="seleccionarOpcionGarantia('CORRESPONDE')" style="flex: 1; padding: 0.75rem 0.4rem; border-radius: 10px; border: 2px solid #22c55e; background: #f0fdf4; color: #15803d; font-weight: 800; font-size: 0.85rem; cursor: pointer;">
+              ✅ Corresponde Garantía<br><span style="font-size: 0.73rem; font-weight: 600;">(Sin cargo $ 0)</span>
+            </button>
+            <button type="button" id="btnTabGarantiaNoCorresponde" onclick="seleccionarOpcionGarantia('NO_CORRESPONDE')" style="flex: 1; padding: 0.75rem 0.4rem; border-radius: 10px; border: 2px solid #cbd5e1; background: #ffffff; color: #64748b; font-weight: 800; font-size: 0.85rem; cursor: pointer;">
+              ❌ No Corresponde<br><span style="font-size: 0.73rem; font-weight: 600;">(Presupuestar)</span>
+            </button>
+          </div>
+
+          <div id="bloqueGarantiaCorresponde" style="display: block; background: #ffffff; padding: 1rem; border-radius: 12px; border: 1px solid #bbf7d0;">
+            <div style="background: #dcfce7; color: #166534; padding: 0.5rem 0.7rem; border-radius: 8px; font-weight: 800; font-size: 0.8rem; margin-bottom: 0.8rem;">
+              🛡️ REPARACIÓN CUBIERTA POR GARANTÍA (Presupuesto $ 0)
+            </div>
+            <div class="form-group" style="margin-bottom: 0.8rem;">
+              <label style="font-weight: 700; font-size: 0.83rem; color: #1e293b; display: block; margin-bottom: 0.3rem;">🛠️ Detalle de Reparación Cubierta *</label>
+              <textarea id="evalGarantiaDetalleCubierto" rows="3" class="form-control" placeholder="Ej: Reemplazo de tiras LED en garantía sin costo. Pruebas OK." style="width: 100%; border-radius: 8px; padding: 0.5rem; border: 1px solid #cbd5e1; font-size: 0.85rem;"></textarea>
+            </div>
+            <div class="form-group" style="margin-bottom: 1rem;">
+              <label style="font-weight: 700; font-size: 0.83rem; color: #1e293b; display: block; margin-bottom: 0.3rem;">📍 Estado Siguiente de la Orden</label>
+              <select id="evalGarantiaEstadoDestino" class="form-control" style="width: 100%; border-radius: 8px; padding: 0.5rem; border: 1px solid #cbd5e1; font-weight: 700;">
+                <option value="Pend. Entrega" selected>🤝 Pasar a PEND. ENTREGA (Listo para entregar sin cobrar)</option>
+                <option value="Reparación en Curso">⚡ Pasar a EN REPARACIÓN (Reparación en curso)</option>
+              </select>
+            </div>
+            <button type="button" onclick="confirmarEvaluacionGarantia('CORRESPONDE')" class="btn-success" style="width: 100%; padding: 0.75rem; justify-content: center; font-size: 0.9rem; border-radius: 8px; font-weight: 800; background: #16a34a; color: white;">
+              ✅ Confirmar Garantía y Aplicar $ 0
+            </button>
+          </div>
+
+          <div id="bloqueGarantiaNoCorresponde" style="display: none; background: #ffffff; padding: 1rem; border-radius: 12px; border: 1px solid #fecaca;">
+            <div style="background: #fee2e2; color: #991b1b; padding: 0.5rem 0.7rem; border-radius: 8px; font-weight: 800; font-size: 0.8rem; margin-bottom: 0.8rem;">
+              ⚠️ RECHAZO DE GARANTÍA — EVALUACIÓN DE MOTIVO
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 1rem;">
+              <label style="font-weight: 700; font-size: 0.83rem; color: #1e293b;">Elija la resolución del rechazo:</label>
+              
+              <label style="display: flex; align-items: flex-start; gap: 8px; background: #f8fafc; padding: 0.65rem; border-radius: 8px; border: 1.5px solid #cbd5e1; cursor: pointer;">
+                <input type="radio" name="subOpcionGarantiaRechazo" id="subOpcionRechazoSinCargo" value="SIN_CARGO" checked onchange="onChangeSubOpcionGarantiaRechazo()" style="margin-top: 3px;">
+                <span style="font-size: 0.83rem; color: #334155;">
+                  <strong>🚫 Sin cargo / Devolución (Sin falla o mal uso / suciedad)</strong><br>
+                  <span style="font-size: 0.76rem; color: #64748b;">(No exige monto ni borra el presupuesto original. Pasa a PEND. ENTREGA)</span>
+                </span>
+              </label>
+
+              <label style="display: flex; align-items: flex-start; gap: 8px; background: #f8fafc; padding: 0.65rem; border-radius: 8px; border: 1.5px solid #cbd5e1; cursor: pointer;">
+                <input type="radio" name="subOpcionGarantiaRechazo" id="subOpcionRechazoExtra" value="EXTRA" onchange="onChangeSubOpcionGarantiaRechazo()" style="margin-top: 3px;">
+                <span style="font-size: 0.83rem; color: #334155;">
+                  <strong>💰 Volver a presupuestar (Cobrar extra)</strong><br>
+                  <span style="font-size: 0.76rem; color: #64748b;">(Cargar monto extra/nueva reparación sin borrar ni pisar el presupuesto original)</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0.8rem;">
+              <label style="font-weight: 700; font-size: 0.83rem; color: #1e293b; display: block; margin-bottom: 0.3rem;">📝 Motivo del Rechazo de Garantía *</label>
+              <textarea id="evalGarantiaMotivoRechazo" rows="2" class="form-control" placeholder="Ej: Panel sucio / daño por sobretensión o agua." style="width: 100%; border-radius: 8px; padding: 0.5rem; border: 1px solid #cbd5e1; font-size: 0.85rem;"></textarea>
+            </div>
+
+            <div id="contenedorMontoExtraGarantia" style="display: none; margin-bottom: 0.8rem;">
+              <div class="form-group" style="margin-bottom: 0.8rem;">
+                <label style="font-weight: 700; font-size: 0.83rem; color: #1e293b; display: block; margin-bottom: 0.3rem;">💰 MONTO EXTRA / NUEVA REPARACIÓN ($) *</label>
+                <input type="text" id="evalGarantiaMontoNuevo" class="form-control" placeholder="0" oninput="formatearInputMoneda(this)" style="width: 100%; border-radius: 8px; padding: 0.5rem; border: 1px solid #cbd5e1; font-size: 0.95rem; font-weight: 800;">
+              </div>
+              <div class="form-group">
+                <label style="font-weight: 700; font-size: 0.83rem; color: #1e293b; display: block; margin-bottom: 0.3rem;">🔍 Diagnóstico / Detalle de la Nueva Reparación</label>
+                <textarea id="evalGarantiaDetalleNuevo" rows="2" class="form-control" placeholder="Ej: Cambio de placa fuente por sobretensión." style="width: 100%; border-radius: 8px; padding: 0.5rem; border: 1px solid #cbd5e1; font-size: 0.85rem;"></textarea>
+              </div>
+            </div>
+
+            <button type="button" id="btnConfirmarRechazoGarantia" onclick="confirmarEvaluacionGarantia('NO_CORRESPONDE')" class="btn-danger" style="width: 100%; padding: 0.75rem; justify-content: center; font-size: 0.9rem; border-radius: 8px; font-weight: 800; background: #dc2626; color: white;">
+              Rechazar Garantía y Pasar a Pend. Entrega
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL / MENÚ DE OPCIONES DESPLEGABLE DE ORDEN -->
+  <div class="menu-opciones-backdrop" id="modalMenuOpcionesOrden" onclick="if(event.target === this) cerrarMenuOpciones();">
+    <div class="menu-opciones-card">
+      <div class="menu-opciones-header">
+        <div class="menu-opciones-header-info">
+          <span class="menu-opciones-header-sub">CONFIRMAR ACCIÓN PARA:</span>
+          <span class="menu-opciones-header-title" id="menuOpcionesHeaderTitle">CLIENTE — N° 000000</span>
+        </div>
+        <button type="button" class="menu-opciones-close" onclick="cerrarMenuOpciones()" title="Cerrar opciones">✕</button>
+      </div>
+      <div class="menu-opciones-body">
+        <!-- GRUPO CONTACTO -->
+        <div class="menu-opciones-grupo">
+          <div class="menu-opciones-grupo-titulo">📞 Contacto</div>
+          <div class="menu-opciones-items" id="menuOpcionesGrupoContacto">
+            <!-- Dinámico -->
+          </div>
+        </div>
+
+        <!-- GRUPO COMPROBANTES -->
+        <div class="menu-opciones-grupo">
+          <div class="menu-opciones-grupo-titulo">📄 Comprobantes</div>
+          <div class="menu-opciones-items" id="menuOpcionesGrupoComprobantes">
+            <!-- Dinámico -->
+          </div>
+        </div>
+
+        <!-- GRUPO GESTIÓN -->
+        <div class="menu-opciones-grupo">
+          <div class="menu-opciones-grupo-titulo">⚙️ Gestión</div>
+          <div class="menu-opciones-items" id="menuOpcionesGrupoGestion">
+            <!-- Dinámico -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL AUDITORÍA INTELIGENTE CON IA -->
+  <div class="modal" id="modalAuditoriaIA" style="display: none;">
+    <div class="card" style="max-width: 920px; width: 95%; max-height: 90vh; overflow-y: auto; padding: 1.5rem; border-radius: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); background: var(--modal-bg, #ffffff);">
+      <!-- Modal Header -->
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--border, #e2e8f0); padding-bottom: 0.8rem; margin-bottom: 1.2rem;">
+        <h2 style="font-size: 1.25rem; font-weight: 800; margin: 0; color: var(--text-main, #0f172a); display: flex; align-items: center; gap: 8px;">
+          🧠 Auditoría Inteligente del Taller con IA
+        </h2>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <button type="button" id="btnCopiarReporteIA" onclick="copiarReporteIA()" class="btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem; display: none; background: #0f172a; color: #ffffff; border-radius: 6px; border: none; cursor: pointer; font-weight: 700;">
+            📋 Copiar Reporte
+          </button>
+          <button type="button" onclick="cerrarModal('modalAuditoriaIA')" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-muted, #64748b); font-weight: bold;">✕</button>
+        </div>
+      </div>
+
+      <!-- State: Loading -->
+      <div id="auditoriaLoadingState" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3rem 1rem; text-align: center;">
+        <div style="width: 48px; height: 48px; border: 4px solid #e2e8f0; border-top: 4px solid #7c3aed; border-radius: 50%; animation: spinAuditoria 1s linear infinite; margin-bottom: 1.2rem;"></div>
+        <h3 style="margin: 0; font-size: 1.1rem; color: var(--text-main, #1e293b); font-weight: 700;">Analizando taller...</h3>
+        <p style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--text-muted, #64748b); max-width: 480px;">
+          Recopilando órdenes activas, demoras, facturación en ARCA, cobros pendientes de aseguradoras y movimientos de caja...
+        </p>
+      </div>
+
+      <!-- State: Results -->
+      <div id="auditoriaResultadosContent" style="display: none; flex-direction: column; gap: 1.5rem;">
+        <!-- Bloque 1: Anomalías Detectadas -->
+        <div style="background: var(--input-bg, #f8fafc); border: 1px solid var(--border, #cbd5e1); border-radius: 12px; padding: 1.2rem;">
+          <h3 style="margin-top: 0; margin-bottom: 1rem; color: #dc2626; font-size: 1.05rem; font-weight: 800; display: flex; align-items: center; justify-content: space-between;">
+            <span>🚨 1. Anomalías Detectadas</span>
+            <span id="badgeCantAnomalias" style="background: #fee2e2; color: #dc2626; font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 12px; font-weight: 700;">0 detectadas</span>
+          </h3>
+          <div id="containerAnomaliasIA" style="display: flex; flex-direction: column; gap: 0.8rem;">
+            <!-- Items render dynamic -->
+          </div>
+        </div>
+
+        <!-- Bloque 2: Salud Financiera y Cobros -->
+        <div style="background: var(--input-bg, #f8fafc); border: 1px solid var(--border, #cbd5e1); border-radius: 12px; padding: 1.2rem;">
+          <h3 style="margin-top: 0; margin-bottom: 1rem; color: #0284c7; font-size: 1.05rem; font-weight: 800; display: flex; align-items: center; gap: 8px;">
+            💰 2. Salud Financiera y Cobros
+          </h3>
+          <div id="containerFinanzasIA" style="display: flex; flex-direction: column; gap: 0.6rem;">
+            <!-- Items render dynamic -->
+          </div>
+        </div>
+
+        <!-- Bloque 3: Consejos Estratégicos -->
+        <div style="background: var(--input-bg, #f8fafc); border: 1px solid var(--border, #cbd5e1); border-radius: 12px; padding: 1.2rem;">
+          <h3 style="margin-top: 0; margin-bottom: 1rem; color: #7c3aed; font-size: 1.05rem; font-weight: 800; display: flex; align-items: center; gap: 8px;">
+            🚀 3. Consejos Estratégicos para Hoy
+          </h3>
+          <div id="containerConsejosIA" style="display: flex; flex-direction: column; gap: 0.6rem;">
+            <!-- Items render dynamic -->
+          </div>
+        </div>
+
+        <!-- Bloque 4: Chat Interactivo con IA -->
+        <div style="background: var(--input-bg, #f8fafc); border: 1px solid var(--border, #cbd5e1); border-radius: 12px; padding: 1.2rem; display: flex; flex-direction: column; gap: 0.8rem;">
+          <h3 style="margin-top: 0; margin-bottom: 0.4rem; color: #4f46e5; font-size: 1.05rem; font-weight: 800; display: flex; align-items: center; gap: 8px;">
+            💬 Preguntarle al Auditor IA
+          </h3>
+          <div id="auditoriaChatHistorial" style="max-height: 260px; min-height: 80px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.6rem; padding: 0.6rem; border-radius: 8px; background: var(--card, #ffffff); border: 1px solid var(--border, #e2e8f0);">
+            <div style="font-size: 0.82rem; color: var(--text-muted, #64748b); font-style: italic;">
+              Haz cualquier pregunta sobre el estado del taller, aseguradoras, órdenes demoradas o facturación.
+            </div>
+          </div>
+          <form onsubmit="enviarPreguntaAuditorIA(event)" style="display: flex; gap: 8px; align-items: center;">
+            <input type="text" id="auditoriaChatInput" placeholder="Ej: ¿Qué aseguradora me debe más? o ¿Qué órdenes llevan más demora?" style="flex: 1; padding: 0.65rem 0.9rem; border-radius: 8px; border: 1px solid var(--border, #cbd5e1); background: var(--card, #ffffff); color: var(--text-main, #0f172a); font-size: 0.85rem;" required />
+            <button type="submit" id="btnEnviarChatAuditoria" style="background: linear-gradient(135deg, #7c3aed, #4f46e5); color: #ffffff; border: none; padding: 0.65rem 1.2rem; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; white-space: nowrap; transition: opacity 0.2s ease;">Enviar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    @keyframes spinAuditoria {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+
+  <!-- MODAL DE CREACIÓN / EDICIÓN DE USUARIOS Y CHECKLIST DE PERMISOS GRANULARES -->
+  <div class="modal" id="modalUsuarioPermisos" style="display: none;">
+    <div class="card" style="max-width: 960px; width: 95%; max-height: 90vh; overflow-y: auto; padding: 1.5rem; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.25);">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--border); padding-bottom: 0.8rem; margin-bottom: 1.2rem;">
+        <h2 id="modalUsuarioTitulo" style="margin: 0; color: var(--primary); font-size: 1.25rem;">👤 Crear / Editar Usuario y Permisos Granulares</h2>
+        <button type="button" class="btn-cancel" style="padding: 0.35rem 0.75rem; font-size: 1rem;" onclick="cerrarModal('modalUsuarioPermisos')">✕</button>
+      </div>
+
+      <form id="formUsuarioPermisos" onsubmit="guardarUsuarioConPermisos(event)">
+        <input type="hidden" id="usrEditUid" value="">
+        <div id="modalUsuarioFormContent">
+          <!-- DATOS BÁSICOS -->
+          <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1rem; margin-bottom: 1.2rem;">
+            <h3 style="margin: 0 0 0.8rem 0; font-size: 1rem; color: #1e293b;">📋 Datos Básicos de la Cuenta</h3>
+            <div class="form-row">
+              <div class="form-group" style="flex: 1;">
+                <label>Nombre y Apellido *</label>
+                <input type="text" id="usrNombre" required placeholder="Ej: Juan Pérez">
+              </div>
+              <div class="form-group" style="flex: 1;">
+                <label>Correo Electrónico (Email) *</label>
+                <input type="email" id="usrEmail" required placeholder="usuario@ezequielservice.com">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group" style="flex: 1;">
+                <label id="lblUsrPassword">Contraseña *</label>
+                <input type="password" id="usrPassword" placeholder="Mínimo 6 caracteres (Opcional al editar)">
+              </div>
+              <div class="form-group" style="flex: 1;">
+                <label>Rol Principal</label>
+                <select id="usrRol" onchange="alCambiarRolOPlantilla(this.value)">
+                  <option value="Administrador">Administrador</option>
+                  <option value="Técnico de Taller">Técnico de Taller</option>
+                  <option value="Técnico de Calle">Técnico de Calle</option>
+                  <option value="Recepción / Administrativo">Recepción / Administrativo</option>
+                  <option value="Contador Solo Lectura">Contador Solo Lectura</option>
+                </select>
+              </div>
+              <div class="form-group" style="flex: 0 0 180px;">
+                <label>Estado de Cuenta</label>
+                <select id="usrActivo" style="font-weight: 700;">
+                  <option value="true" style="color: #16a34a;">🟢 Activo</option>
+                  <option value="false" style="color: #dc2626;">🔴 Suspendido</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- SELECCIÓN DE PLANTILLA RÁPIDA -->
+          <div style="background: #eff6ff; border: 1px solid #93c5fd; border-radius: 8px; padding: 1rem; margin-bottom: 1.2rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+              <div>
+                <h3 style="margin: 0; font-size: 1rem; color: #1e40af;">⚡ Selector de Plantilla Rápida</h3>
+                <p style="margin: 0.2rem 0 0 0; font-size: 0.82rem; color: #3b82f6;">Pre-marca automáticamente las casillas y restricciones según el rol:</p>
+              </div>
+              <select id="usrPlantillaRapida" onchange="aplicarPlantillaRapida(this.value)" style="padding: 0.5rem 0.8rem; font-weight: 700; border-radius: 6px; border: 1.5px solid #2563eb; background: #ffffff; color: #1e40af; cursor: pointer;">
+                <option value="">-- Seleccionar Plantilla Rápida --</option>
+                <option value="Administrador Total">👑 Administrador Total</option>
+                <option value="Técnico de Taller">🛠️ Técnico de Taller</option>
+                <option value="Técnico de Calle">📍 Técnico de Calle</option>
+                <option value="Recepción / Administrativo">📋 Recepción / Administrativo</option>
+                <option value="Contador Solo Lectura">📊 Contador Solo Lectura</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- RESTRICCIONES OPERATIVAS -->
+          <div style="background: #fff7ed; border: 1px solid #fdba74; border-radius: 8px; padding: 1rem; margin-bottom: 1.2rem;">
+            <h3 style="margin: 0 0 0.8rem 0; font-size: 1rem; color: #9a3412;">🛡️ Restricciones Operativas</h3>
+            <div class="form-row">
+              <div class="form-group" style="flex: 1;">
+                <label>Tope Máximo de Descuento (%)</label>
+                <input type="number" id="usrTopeDescuento" min="0" max="100" value="10" placeholder="0 - 100%">
+              </div>
+              <div class="form-group" style="flex: 1;">
+                <label>Tope Máximo de Facturación ($)</label>
+                <input type="number" id="usrTopeFacturacion" min="0" step="1000" value="500000" placeholder="Monto máximo ($)">
+              </div>
+              <div class="form-group" style="flex: 1; display: flex; align-items: center; margin-top: 1.5rem;">
+                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 700; color: #9a3412; font-size: 0.85rem;">
+                  <input type="checkbox" id="usrOcultarTelefonos" style="width: 18px; height: 18px; cursor: pointer;">
+                  🔒 Ocultar teléfonos de clientes
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- CHECKLIST GRANULAR EN ACORDEONES (9 CATEGORÍAS) -->
+          <div style="margin-bottom: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem; flex-wrap: wrap; gap: 8px;">
+              <h3 style="margin: 0; font-size: 1.05rem; color: var(--primary);">🔐 Checklist Granular de Permisos (9 Categorías)</h3>
+              <div style="display: flex; gap: 6px;">
+                <button type="button" class="btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;" onclick="marcarTodosPermisos(true)">☑️ Marcar Todo</button>
+                <button type="button" class="btn-cancel" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;" onclick="marcarTodosPermisos(false)">☐ Desmarcar Todo</button>
+              </div>
+            </div>
+
+            <div id="acordeonPermisosContainer">
+              <!-- Dinámico generado por JavaScript -->
+            </div>
+          </div>
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end; border-top: 1px solid var(--border); padding-top: 1rem;">
+          <button type="button" class="btn-cancel" onclick="cerrarModal('modalUsuarioPermisos')">Cancelar</button>
+          <button type="submit" id="btnGuardarUsuarioModal" class="btn-primary" style="padding: 0.7rem 1.5rem;">💾 Guardar Usuario y Permisos</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL AGREGAR PARADA EXTRA (NO CLIENTE) -->
+  <div id="modalParadaExtra" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); z-index: 9999; justify-content: center; align-items: center;">
+    <div style="background: var(--card-bg, #ffffff); color: var(--text-main, #0f172a); width: 90%; max-width: 480px; padding: 1.5rem; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); border: 1px solid var(--border, #e2e8f0);">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--border, #e2e8f0); padding-bottom: 0.5rem;">
+        <h3 style="margin: 0; font-size: 1.1rem; font-weight: 700; color: #8b5cf6; display: flex; align-items: center; gap: 6px;">
+          ➕ Agregar Parada Extra (Proveedor, Banco, etc.)
+        </h3>
+        <button type="button" onclick="cerrarModalParadaExtra()" style="background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--text-muted);">&times;</button>
+      </div>
+      <form onsubmit="guardarParadaExtra(event)">
+        <div style="margin-bottom: 0.8rem;">
+          <label style="font-size: 0.82rem; font-weight: 700; display: block; margin-bottom: 4px;">Etiqueta / Nombre *</label>
+          <input type="text" id="extraEtiquetaInput" required placeholder="ej. Proveedor repuestos, Banco, Trámite" style="width: 100%; padding: 0.5rem; border: 1.5px solid var(--border, #cbd5e1); border-radius: 8px; font-size: 0.88rem; outline: none; background: var(--input-bg, #ffffff); color: var(--input-text, #0f172a);">
+        </div>
+        <div style="margin-bottom: 0.8rem;">
+          <label style="font-size: 0.82rem; font-weight: 700; display: block; margin-bottom: 4px;">Dirección Completa *</label>
+          <input type="text" id="extraDireccionInput" required placeholder="ej. Av. 7 e/ 45 y 46, La Plata" style="width: 100%; padding: 0.5rem; border: 1.5px solid var(--border, #cbd5e1); border-radius: 8px; font-size: 0.88rem; outline: none; background: var(--input-bg, #ffffff); color: var(--input-text, #0f172a);">
+        </div>
+        <div style="display: flex; gap: 10px; margin-bottom: 0.8rem;">
+          <div style="flex: 1;">
+            <label style="font-size: 0.82rem; font-weight: 700; display: block; margin-bottom: 4px;">Desde (Hora)</label>
+            <input type="time" id="extraHoraDesdeInput" value="09:00" style="width: 100%; padding: 0.5rem; border: 1.5px solid var(--border, #cbd5e1); border-radius: 8px; font-size: 0.88rem; outline: none; background: var(--input-bg, #ffffff); color: var(--input-text, #0f172a);">
+          </div>
+          <div style="flex: 1;">
+            <label style="font-size: 0.82rem; font-weight: 700; display: block; margin-bottom: 4px;">Hasta (Hora)</label>
+            <input type="time" id="extraHoraHastaInput" value="18:00" style="width: 100%; padding: 0.5rem; border: 1.5px solid var(--border, #cbd5e1); border-radius: 8px; font-size: 0.88rem; outline: none; background: var(--input-bg, #ffffff); color: var(--input-text, #0f172a);">
+          </div>
+          <div style="width: 90px;">
+            <label style="font-size: 0.82rem; font-weight: 700; display: block; margin-bottom: 4px;">Duración (min)</label>
+            <input type="number" id="extraDuracionMinInput" value="15" min="1" max="180" style="width: 100%; padding: 0.5rem; border: 1.5px solid var(--border, #cbd5e1); border-radius: 8px; font-size: 0.88rem; outline: none; background: var(--input-bg, #ffffff); color: var(--input-text, #0f172a);">
+          </div>
+        </div>
+        <div style="margin-bottom: 1.2rem;">
+          <label style="font-size: 0.82rem; font-weight: 700; display: block; margin-bottom: 4px;">Notas / Observaciones</label>
+          <input type="text" id="extraNotasInput" placeholder="ej. Retirar repuesto orden #1234" style="width: 100%; padding: 0.5rem; border: 1.5px solid var(--border, #cbd5e1); border-radius: 8px; font-size: 0.88rem; outline: none; background: var(--input-bg, #ffffff); color: var(--input-text, #0f172a);">
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+          <button type="button" onclick="cerrarModalParadaExtra()" style="padding: 0.5rem 1rem; border-radius: 8px; border: 1px solid var(--border, #cbd5e1); background: transparent; cursor: pointer; font-weight: 600;">Cancelar</button>
+          <button type="submit" id="btnGuardarExtra" style="padding: 0.5rem 1.2rem; border-radius: 8px; border: none; background: #8b5cf6; color: white; cursor: pointer; font-weight: 700;">💾 Guardar Parada Extra</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL / ALERTA CUSTOM VISUAL PERSONALIZADA -->
+  <div class="custom-alert-overlay" id="customAlertOverlay" style="display: none;">
+    <div class="custom-alert-card" id="customAlertCard">
+      <div class="custom-alert-icon-container" id="customAlertIconContainer">
+        <div class="custom-alert-icon" id="customAlertIcon"></div>
+      </div>
+      <h3 class="custom-alert-title" id="customAlertTitle">Notificación</h3>
+      <div class="custom-alert-message" id="customAlertMessage"></div>
+      <button type="button" class="custom-alert-btn" id="customAlertBtn">Aceptar</button>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB1EpkSArN1d_cMSNOCVFuNVMK6J-uiI7Q&libraries=geometry,places" loading="async"></script>
+  <script src="js/security-utils.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/panel.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('/sw.js')
+          .then(function(reg) {
+            console.log('Service Worker registrado con éxito:', reg.scope);
+          })
+          .catch(function(err) {
+            console.warn('Error al registrar Service Worker:', err);
+          });
+      });
+    }
+  </script>
+</body>
+</html>
